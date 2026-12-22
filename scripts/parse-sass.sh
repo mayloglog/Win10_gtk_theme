@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cd "$(dirname "$0")/.."
+
 SASSC_OPT=('-M' '-t' 'expanded')
 
 _COLOR_VARIANTS=('' '-Light' '-Dark')

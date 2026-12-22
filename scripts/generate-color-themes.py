@@ -17,10 +17,11 @@ import sys
 import tempfile
 import time
 
-REPO_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, REPO_DIR)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_DIR = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, SCRIPT_DIR)
 _spec = importlib.util.spec_from_file_location(
-    "apply_titlebar_color", os.path.join(REPO_DIR, "apply-titlebar-color.py"))
+    "apply_titlebar_color", os.path.join(SCRIPT_DIR, "apply-titlebar-color.py"))
 atc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(atc)
 THEME_NAME = atc.THEME_NAME
@@ -122,7 +123,7 @@ def write_index_theme(path, name, dark=False):
 def generate(base, only=None, light=True, dark=True):
     for template, _prefix, _targets in COLOR_SETS:
         if not os.path.isdir(os.path.join(base, template)):
-            raise RuntimeError("请先安装基础主题: ./install.sh -n %s" % THEME_NAME)
+            raise RuntimeError("请先安装基础主题: ./scripts/install.sh -n %s" % THEME_NAME)
 
     created = []
     for idx, (hexval, cn, _en) in enumerate(WINDOWS_COLORS, 1):

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SRC_DIR="$REPO_DIR/src"
 
 ROOT_UID=0

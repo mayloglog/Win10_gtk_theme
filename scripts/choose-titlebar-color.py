@@ -12,12 +12,13 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, GLib, Gtk
 
-REPO_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, REPO_DIR)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_DIR = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, SCRIPT_DIR)
 from win10_colors import DEFAULT_COLOR, WINDOWS_COLORS, contrast_text, normalize_hex
 
 STATE_FILE = os.path.expanduser("~/.config/win10-theme/titlebar-color")
-APPLY_SCRIPT = os.path.join(REPO_DIR, "apply-titlebar-color.py")
+APPLY_SCRIPT = os.path.join(SCRIPT_DIR, "apply-titlebar-color.py")
 
 
 def sass_python():

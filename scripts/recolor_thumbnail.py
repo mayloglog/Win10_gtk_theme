@@ -99,30 +99,13 @@ def recolor_thumbnail(src, dst, accent_hex, src_blue="#00A0D7"):
 
 
 def recolor_theme_thumbnails(theme_dir, accent_hex, dark=False, src_dir=None):
-    """Recolor the GTK3 and Cinnamon preview thumbnails in an installed theme folder.
+    """Generate the Win10-style GTK3 and Cinnamon preview thumbnails in a theme folder.
 
-    Uses the pristine source thumbnails as input so repeated runs never compound.
-    accent_hex=None restores the original blue.
+    Kept under the original name for compatibility with apply-titlebar-color.py
+    and generate-color-themes.py. accent_hex=None falls back to the default blue.
     """
-    if src_dir is None:
-        src_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
-    jobs = [
-        ("gtk/thumbnail%s.png" % ("-Dark" if dark else ""), "gtk-3.0/thumbnail.png", "#00A0D7"),
-        ("cinnamon/thumbnail%s.png" % ("-Dark" if dark else "-Light"), "cinnamon/thumbnail.png", "#0078D4"),
-    ]
-    for src_rel, dst_rel, src_blue in jobs:
-        src = os.path.join(src_dir, src_rel)
-        dst = os.path.join(theme_dir, dst_rel)
-        if not (os.path.isfile(src) and os.path.isdir(os.path.dirname(dst))):
-            continue
-        accent = accent_hex if accent_hex else src_blue
-        tmp = dst + ".tmp"
-        try:
-            recolor_thumbnail(src, tmp, accent, src_blue)
-            os.replace(tmp, dst)
-        finally:
-            if os.path.exists(tmp):
-                os.remove(tmp)
+    from gen_thumbnail import generate_theme_thumbnails
+    generate_theme_thumbnails(theme_dir, accent_hex or "#0078D7", dark=dark)
 
 
 def main():

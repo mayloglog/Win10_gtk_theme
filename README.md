@@ -17,12 +17,25 @@
 直接打开 **系统设置 → 主题 → 应用程序** 即可点选，无需运行任何脚本或重启：
 
 ```sh
-# 重新生成/更新亮色与暗色共 70 个颜色主题（基础主题需先安装 ./install.sh -n Win10）
-python3 generate-color-themes.py
+# 重新生成/更新亮色与暗色共 70 个颜色主题（基础主题需先安装 ./scripts/install.sh -n Win10）
+python3 scripts/generate-color-themes.py
 # 可选：--light-only / --dark-only / --only 15 / --clean（归档旧目录后重建）
 ```
 
-各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc / 预览缩略图不同，几乎不额外占用磁盘；每个文件夹都包含随颜色编译的 `cinnamon/cinnamon.css`，所以在「系统设置 → 主题 → 桌面（Cinnamon 主题）」里选同一个 `Win10-*` 名称，开始菜单的选中色就会与标题栏一致。主题选择器中的小预览图（勾选方块与圆环、Cinnamon 日历圆点）也会随对应主题色染色，由 `recolor_thumbnail.py` 以纯标准库重着色生成，无需额外图像工具。
+各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc / 预览缩略图不同，几乎不额外占用磁盘；每个文件夹都包含随颜色编译的 `cinnamon/cinnamon.css`，所以在「系统设置 → 主题 → 桌面（Cinnamon 主题）」里选同一个 `Win10-*` 名称，开始菜单的选中色就会与标题栏一致。主题选择器中的小预览图（Win10 直角强调色标题栏、开始菜单与圆形红色关机按钮等）会随对应主题色生成，由 `scripts/gen_thumbnail.py` 以纯标准库绘制，无需额外图像工具。
+
+### 编译 .deb 安装包（供其他系统安装）
+
+所有脚本集中在 `scripts/` 目录。用 `build-deb.sh` 可从源码一次性打包出包含全部 76 套主题（6 个基础变体 + 亮/暗 70 色）的 `.deb`：
+
+```sh
+./scripts/build-deb.sh 1.0          # 输出 win10-gtk-theme_1.0_all.deb 到仓库根目录
+OUT=~/Downloads ./scripts/build-deb.sh 1.0   # 指定输出目录
+# 在其他 Debian/Ubuntu 系统上：
+sudo dpkg -i win10-gtk-theme_1.0_all.deb      # 主题安装到 /usr/share/themes
+```
+
+打包依赖 `dpkg-deb` 与 `sassc` 或 Python `libsass`。
 
 > Cinnamon 请先把「窗口边框（WM 主题）」设为任意一个 `Win10*`（如 `Win10-15-经典蓝`），之后在「应用程序」中切换任意颜色主题，SSD 窗口标题栏也会自动跟随变色（Muffin 通过 `gtk:custom(wm_bg)` 读取当前 GTK 主题的颜色）。
 
@@ -30,13 +43,13 @@ python3 generate-color-themes.py
 
 ```sh
 # 图形化选色器（含 35 色板与自定义颜色）
-./set-titlebar-color.sh --gui
+./scripts/set-titlebar-color.sh --gui
 
 # 命令行选色：序号 1-35 / #RRGGBB / 中文名 / 英文关键字
-./set-titlebar-color.sh --list
-./set-titlebar-color.sh 蓝          # 或 15 / #0078D7 / blue
-./set-titlebar-color.sh "#E81123"
-./set-titlebar-color.sh default     # 恢复原版未染色标题栏
+./scripts/set-titlebar-color.sh --list
+./scripts/set-titlebar-color.sh 蓝          # 或 15 / #0078D7 / blue
+./scripts/set-titlebar-color.sh "#E81123"
+./scripts/set-titlebar-color.sh default     # 恢复原版未染色标题栏
 ```
 
 这会重新编译 CSS、更新 `~/.themes/Win10*` 基础主题并自动重载 GTK 与 Cinnamon 窗口管理器。编译依赖 `sassc` 或 Python `libsass`（本环境已安装 `libsass`）。
@@ -70,10 +83,10 @@ If you like my project, you can buy me a coffee:
 Run the following commands in the terminal:
 
 ```sh
-./install.sh
+./scripts/install.sh
 ```
 
-> Tip: `./install.sh` allows the following options:
+> Tip: `./scripts/install.sh` allows the following options:
 
 ```
 -d, --dest DIR          Specify destination directory (Default: /usr/share/themes)
@@ -105,7 +118,7 @@ Run the following commands in the terminal:
 -h, --help              Show help
 ```
 
-> For more information, run: `./install.sh --help`
+> For more information, run: `./scripts/install.sh --help`
 
 
 ### Flatpak Installation

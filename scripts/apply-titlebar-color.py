@@ -8,11 +8,11 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_DIR = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, SCRIPT_DIR)
 from win10_colors import DEFAULT_COLOR, WINDOWS_COLORS, normalize_hex, resolve_color
 from recolor_thumbnail import recolor_theme_thumbnails
-
-REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(REPO_DIR, "src")
 THEME_NAME = "Win10"
 TWEAKS = os.path.join(SRC_DIR, "_sass", "_tweaks.scss")
@@ -104,7 +104,7 @@ def apply_color(hexval, refresh=True, install=True):
     hexval = normalize_hex(hexval) if hexval else None
     set_tweaks_color(hexval)
 
-    # Compile all GTK3 / GTK4 / Cinnamon variants into the repository (so ./install.sh stays in sync)
+    # Compile all GTK3 / GTK4 / Cinnamon variants into the repository (so ./scripts/install.sh stays in sync)
     gtk3 = {}
     gtk4 = {}
     cinnamon = {}
