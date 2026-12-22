@@ -47,6 +47,34 @@ WINDOWS_COLORS = [
 DEFAULT_COLOR = "#0078D7"
 
 
+def color_label(idx, lang="en"):
+    """Return the color name for a 1-based index in the requested language ('en' or 'zh')."""
+    _hex, cn, en = WINDOWS_COLORS[idx - 1]
+    if lang == "zh":
+        return cn
+    return "-".join(part.capitalize() for part in en.split("-"))
+
+
+def theme_folder(idx, dark=False, lang="en"):
+    """Return the installed theme folder name for a 1-based index."""
+    prefix = "Win10-Dark-" if dark else "Win10-"
+    return "%s%02d-%s" % (prefix, idx, color_label(idx, lang))
+
+
+def detect_lang():
+    """Detect the user's display language from locale env vars ('zh' or 'en')."""
+    import os
+    for key in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        val = os.environ.get(key, "").strip()
+        if not val:
+            continue
+        first = val.split(":")[0].lower().replace("_", "-")
+        if first.startswith("zh") or first == "cn":
+            return "zh"
+        return "en"
+    return "en"
+
+
 def normalize_hex(value):
     """Return uppercase #RRGGBB for a hex string, or None."""
     v = value.strip().lstrip("#")

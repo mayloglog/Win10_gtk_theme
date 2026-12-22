@@ -10,9 +10,9 @@
 
 ### 选择 Windows 标题栏颜色（推荐：直接在系统主题框中选）
 
-已按 Windows 设置中的 7×5 共 35 种强调色生成 **亮色与暗色各 35 个独立主题文件夹**：
-- 亮色：`Win10-01-金黄` … `Win10-35-棕灰`
-- 暗色：`Win10-Dark-01-金黄` … `Win10-Dark-35-棕灰`
+已按 Windows 设置中的 7×5 共 35 种强调色生成 **亮色与暗色各 35 个独立主题文件夹**（默认为英文名称，便于国际化）：
+- 亮色：`Win10-01-Gold` … `Win10-35-Taupe`
+- 暗色：`Win10-Dark-01-Gold` … `Win10-Dark-35-Taupe`
 
 直接打开 **系统设置 → 主题 → 应用程序** 即可点选，无需运行任何脚本或重启：
 
@@ -20,7 +20,11 @@
 # 重新生成/更新亮色与暗色共 70 个颜色主题（基础主题需先安装 ./install.sh -n Win10）
 python3 scripts/generate-color-themes.py
 # 可选：--light-only / --dark-only / --only 15 / --clean（归档旧目录后重建）
+#       --lang en|zh|auto：切换主题文件夹显示语言（auto 按系统 LANG/LC_MESSAGES 判断）
+python3 scripts/generate-color-themes.py --lang auto
 ```
+
+> **关于名称翻译**：Cinnamon 的主题选择器直接使用文件夹名作为显示名（不读取 `index.theme` 的 `Name[zh_CN]` 本地化字段），因此无法随系统语言实时自动切换显示文字。默认使用 ASCII 英文名称以保证国际化兼容；如需中文名称，运行 `python3 scripts/generate-color-themes.py --lang zh`（会自动重命名文件夹并同步当前主题设置），切换回英文用 `--lang en`。`index.theme` 中也写入了 `Name[zh_CN]` 供支持本地化键的工具读取。
 
 各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc / 预览缩略图不同，几乎不额外占用磁盘；每个文件夹都包含随颜色编译的 `cinnamon/cinnamon.css`，所以在「系统设置 → 主题 → 桌面（Cinnamon 主题）」里选同一个 `Win10-*` 名称，开始菜单的选中色就会与标题栏一致。主题选择器中的小预览图（Win10 直角强调色标题栏、开始菜单与圆形红色关机按钮等）会随对应主题色生成，由 `scripts/gen_thumbnail.py` 以纯标准库绘制，无需额外图像工具。
 
@@ -37,7 +41,7 @@ sudo dpkg -i win10-gtk-theme_1.0_all.deb      # 主题安装到 /usr/share/theme
 
 打包依赖 `dpkg-deb` 与 `sassc` 或 Python `libsass`。
 
-> Cinnamon 请先把「窗口边框（WM 主题）」设为任意一个 `Win10*`（如 `Win10-15-经典蓝`），之后在「应用程序」中切换任意颜色主题，SSD 窗口标题栏也会自动跟随变色（Muffin 通过 `gtk:custom(wm_bg)` 读取当前 GTK 主题的颜色）。
+> Cinnamon 请先把「窗口边框（WM 主题）」设为任意一个 `Win10*`（如 `Win10-15-Blue`），之后在「应用程序」中切换任意颜色主题，SSD 窗口标题栏也会自动跟随变色（Muffin 通过 `gtk:custom(wm_bg)` 读取当前 GTK 主题的颜色）。
 
 ### 其他选色方式
 

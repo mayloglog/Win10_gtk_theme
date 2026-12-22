@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """Generate one Win10 theme folder per Windows accent color for direct selection in Cinnamon Themes.
 
-Both light and dark bases are generated:
-  Win10-01-金黄 ... Win10-35-棕灰          (light)
-  Win10-Dark-01-金黄 ... Win10-Dark-35-棕灰 (dark)
+Both light and dark bases are generated. Folder names default to English for
+internationalization (ASCII-safe), and can be switched to localized names via --lang:
+  Win10-01-Gold ... Win10-35-Taupe              (light, --lang en)
+  Win10-Dark-01-Gold ... Win10-Dark-35-Taupe    (dark,  --lang en)
+  Win10-01-金黄 ... Win10-35-棕灰              (light, --lang zh)
+
+Cinnamon's theme chooser displays the folder name directly (it does not read
+index.theme's localized Name[xx] keys), so --lang en|zh|auto renames the folders
+and keeps gsettings pointing at the active color theme. index.theme still carries
+Name[zh_CN] for tools that honor freedesktop locale keys.
 
 Generation is idempotent: existing folders are updated in place via atomic rename
 (os.replace) so shared hardlinks to the base template are never broken by bulk deletes.
@@ -30,7 +37,7 @@ compile_scss = atc.compile_scss
 dest_dir = atc.dest_dir
 set_tweaks_color = atc.set_tweaks_color
 update_gtkrc = atc.update_gtkrc
-from win10_colors import WINDOWS_COLORS
+from win10_colors import WINDOWS_COLORS, color_label, detect_lang, theme_folder
 from recolor_thumbnail import recolor_theme_thumbnails
 SRC_DIR = os.path.join(REPO_DIR, "src")
 
@@ -53,9 +60,8 @@ COLOR_SETS = [
 ]
 
 
-def theme_name_for(idx, cn, dark=False):
-    prefix = THEME_NAME + ("-Dark-" if dark else "-")
-    return "%s%02d-%s" % (prefix, idx, cn)
+def theme_name_for(idx, lang="en", dark=False):
+    return theme_folder(idx, dark=dark, lang=lang)
 
 
 def is_generated(entry):
@@ -68,9 +74,22 @@ def is_generated(entry):
     return len(tail) > 3 and tail[:2].isdigit() and tail[2] == "-"
 
 
-def clean_generated(base):
+def color_index_of(entry):
+    """Return (idx, dark) for a generated folder name, or None."""
+    if not is_generated(entry):
+        return None
+    tail = entry[len(THEME_NAME + "-"):]
+    dark = tail.startswith("Dark-")
+    if dark:
+        tail = tail[len("Dark-"):]
+    idx = int(tail[:2])
+    return (idx, dark) if 1 <= idx <= len(WINDOWS_COLORS) else None
+
+
+def clean_generated(base, keep=()):
     """Move old generated folders into a hidden backup dir (no bulk deletion)."""
-    old = [e for e in os.listdir(base) if is_generated(e)
+    keep = set(keep)
+    old = [e for e in os.listdir(base) if is_generated(e) and e not in keep
            and os.path.isdir(os.path.join(base, e))]
     if not old:
         return 0
@@ -79,6 +98,51 @@ def clean_generated(base):
     for entry in old:
         os.rename(os.path.join(base, entry), os.path.join(backup, entry))
     return len(old)
+
+
+def migrate_existing(base, lang):
+    """Rename existing generated folders to the target language in place (no deletes)."""
+    mapping = {}
+    for entry in sorted(os.listdir(base)):
+        info = color_index_of(entry)
+        if info is None:
+            continue
+        expected = theme_folder(info[0], dark=info[1], lang=lang)
+        if entry == expected:
+            continue
+        src = os.path.join(base, entry)
+        dst = os.path.join(base, expected)
+        if not os.path.isdir(src):
+            continue
+        if os.path.exists(dst):
+            # Target already exists; keep both for the caller to reconcile.
+            continue
+        os.rename(src, dst)
+        mapping[entry] = expected
+    return mapping
+
+
+def sync_gsettings(mapping):
+    """Re-point active gsettings theme keys using an old->new folder name mapping."""
+    if not mapping:
+        return
+    import subprocess
+    keys = [
+        ("org.cinnamon.theme", "name"),
+        ("org.cinnamon.desktop.interface", "gtk-theme"),
+        ("org.gnome.desktop.interface", "gtk-theme"),
+        ("org.cinnamon.desktop.wm.preferences", "theme"),
+    ]
+    for schema, key in keys:
+        try:
+            cur = subprocess.check_output(
+                ["gsettings", "get", schema, key], text=True).strip().strip("'")
+        except (OSError, subprocess.CalledProcessError):
+            continue
+        if cur in mapping and cur != mapping[cur]:
+            subprocess.run(["gsettings", "set", schema, key, mapping[cur]],
+                           check=False, stdout=subprocess.DEVNULL)
+            print("gsettings 更新: %s %s = %s" % (schema, key, mapping[cur]))
 
 
 def link_missing(src, dst):
@@ -103,12 +167,13 @@ def write_file(path, data):
     os.replace(tmp, path)
 
 
-def write_index_theme(path, name, dark=False):
+def write_index_theme(path, name, zh_name):
     text = (
         "[Desktop Entry]\n"
         "Type=X-GNOME-Metatheme\n"
         "Name=%s\n"
-        "Comment=Win10 square theme with Windows accent titlebar%s\n"
+        "Name[zh_CN]=%s\n"
+        "Comment=Win10 square theme with Windows accent titlebar\n"
         "Encoding=UTF-8\n\n"
         "[X-GNOME-Metatheme]\n"
         "GtkTheme=%s\n"
@@ -116,11 +181,11 @@ def write_index_theme(path, name, dark=False):
         "IconTheme=Win11-dark\n"
         "CursorTheme=DMZ-White\n"
         "ButtonLayout=menu:minimize,maximize,close\n"
-    ) % (name, " (dark)" if dark else "", name, name)
+    ) % (name, zh_name, name, name)
     write_file(path, text.encode("utf-8"))
 
 
-def generate(base, only=None, light=True, dark=True):
+def generate(base, only=None, light=True, dark=True, lang="en"):
     for template, _prefix, _targets in COLOR_SETS:
         if not os.path.isdir(os.path.join(base, template)):
             raise RuntimeError("请先安装基础主题: ./install.sh -n %s" % THEME_NAME)
@@ -136,7 +201,8 @@ def generate(base, only=None, light=True, dark=True):
                 is_dark = prefix.endswith("Dark-")
                 if (is_dark and not dark) or (not is_dark and not light):
                     continue
-                name = theme_name_for(idx, cn, dark=is_dark)
+                name = theme_name_for(idx, lang=lang, dark=is_dark)
+                zh_name = theme_folder(idx, dark=is_dark, lang="zh")
                 target = os.path.join(base, name)
                 tpl = os.path.join(base, template)
                 if os.path.isdir(target):
@@ -163,7 +229,7 @@ def generate(base, only=None, light=True, dark=True):
                 with open(tmp_rc, "rb") as f:
                     write_file(gtkrc, f.read())
 
-                write_index_theme(os.path.join(target, "index.theme"), name, dark=is_dark)
+                write_index_theme(os.path.join(target, "index.theme"), name, zh_name)
                 recolor_theme_thumbnails(target, hexval, dark=is_dark, src_dir=SRC_DIR)
 
                 created.append((name, hexval, cn))
@@ -178,14 +244,23 @@ def main():
     p.add_argument("--only", type=int, nargs="*", help="仅生成指定序号(1-35)")
     p.add_argument("--light-only", action="store_true", help="仅生成亮色主题")
     p.add_argument("--dark-only", action="store_true", help="仅生成暗色主题")
+    p.add_argument("--lang", choices=("en", "zh", "auto"), default="en",
+                   help="主题文件夹显示语言：en=英文(默认)、zh=中文、auto=按当前系统语言")
     args = p.parse_args()
 
+    lang = detect_lang() if args.lang == "auto" else args.lang
     base = dest_dir()
     if args.clean:
         print("已归档 %d 个旧颜色主题" % clean_generated(base))
-    created = generate(base, set(args.only) if args.only else None,
-                       light=not args.dark_only, dark=not args.light_only)
-    print("共生成 %d 个颜色主题于 %s" % (len(created), base))
+    only = set(args.only) if args.only else None
+    if only is None:
+        mapping = migrate_existing(base, lang)
+        if mapping:
+            print("已重命名 %d 个主题文件夹为 %s 名称" % (len(mapping), lang))
+        sync_gsettings(mapping)
+    created = generate(base, only, light=not args.dark_only, dark=not args.light_only,
+                       lang=lang)
+    print("共生成 %d 个颜色主题于 %s (lang=%s)" % (len(created), base, lang))
 
 
 if __name__ == "__main__":
