@@ -10,6 +10,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from win10_colors import DEFAULT_COLOR, WINDOWS_COLORS, normalize_hex, resolve_color
+from recolor_thumbnail import recolor_theme_thumbnails
 
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(REPO_DIR, "src")
@@ -128,6 +129,7 @@ def apply_color(hexval, refresh=True, install=True):
                 if dark:
                     shutil.copyfile(dark, os.path.join(theme_dir, "gtk-" + gtkver, "gtk-dark.css"))
             update_gtkrc(os.path.join(theme_dir, "gtk-2.0", "gtkrc"), hexval, fg)
+            recolor_theme_thumbnails(theme_dir, hexval, dark=(color == "-Dark"), src_dir=SRC_DIR)
 
     # Save current choice
     os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)

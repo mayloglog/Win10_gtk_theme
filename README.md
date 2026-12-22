@@ -21,7 +21,7 @@ python3 generate-color-themes.py
 # 可选：--light-only / --dark-only / --only 15 / --clean（归档旧目录后重建）
 ```
 
-各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc 不同，几乎不额外占用磁盘。
+各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc / 预览缩略图不同，几乎不额外占用磁盘；主题选择器中的小预览图（勾选方块与圆环、Cinnamon 日历圆点）也会随对应主题色染色，由 `recolor_thumbnail.py` 以纯标准库重着色生成，无需额外图像工具。
 
 > Cinnamon 请先把「窗口边框（WM 主题）」设为任意一个 `Win10*`（如 `Win10-15-经典蓝`），之后在「应用程序」中切换任意颜色主题，SSD 窗口标题栏也会自动跟随变色（Muffin 通过 `gtk:custom(wm_bg)` 读取当前 GTK 主题的颜色）。
 

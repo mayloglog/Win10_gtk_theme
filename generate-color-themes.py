@@ -30,6 +30,7 @@ dest_dir = atc.dest_dir
 set_tweaks_color = atc.set_tweaks_color
 update_gtkrc = atc.update_gtkrc
 from win10_colors import WINDOWS_COLORS
+from recolor_thumbnail import recolor_theme_thumbnails
 SRC_DIR = os.path.join(REPO_DIR, "src")
 
 # (template folder, generated folder prefix, [(scss source, installed css target), ...])
@@ -160,6 +161,7 @@ def generate(base, only=None, light=True, dark=True):
                     write_file(gtkrc, f.read())
 
                 write_index_theme(os.path.join(target, "index.theme"), name, dark=is_dark)
+                recolor_theme_thumbnails(target, hexval, dark=is_dark, src_dir=SRC_DIR)
 
                 created.append((name, hexval, cn))
                 print("%2d  %-26s %s %s" % (idx, name, hexval, cn))
