@@ -1582,6 +1582,9 @@ StScrollBar {
 .appmenu-category-button-greyed {
   color: $appmenu-text-secondary;
 }
+.appmenu-application-button-selected .appmenu-application-button-description {
+  color: on($appmenu-selected, secondary);
+}
 .appmenu-category-button-greyed {
   font-style: italic;
   StIcon { opacity: 0.5; }
