@@ -1744,8 +1744,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .appmenu-application-button-selected,
 .appmenu-category-button-selected,
 .appmenu-sidebar-button:active {
-  color: rgba(0, 0, 0, 0.87);
-  background-color: #FFFFFF;
+  color: white;
+  background-color: #0078D7;
   border: none;
   border-radius: 0;
 }
@@ -1787,8 +1787,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 0;
   caret-color: rgba(0, 0, 0, 0.87);
-  selection-background-color: #FFFFFF;
-  selected-color: rgba(0, 0, 0, 0.87);
+  selection-background-color: #0078D7;
+  selected-color: white;
 }
 
 #appmenu-search-entry:focus, #appmenu-search-entry:hover {
