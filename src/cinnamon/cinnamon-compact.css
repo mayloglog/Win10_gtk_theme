@@ -1617,21 +1617,59 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   color: rgba(0, 0, 0, 0.87);
 }
 
+.appmenu-category-button-greyed,
+.appmenu-category-button-selected,
+.appmenu-category-button,
+.appmenu-application-button-selected,
+.appmenu-application-button,
+.appmenu-sidebar-button {
+  padding: 6px;
+  spacing: 4px;
+  border-radius: 0;
+}
+
 .appmenu-background .popup-menu-content {
   padding: 0;
   margin: 0;
   color: white;
   background-color: rgba(31, 31, 31, 0.8);
+  border: none;
   border-radius: 0;
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
 }
 
+.appmenu-main-box {
+  spacing: 10px;
+}
+
+.appmenu-right-box {
+  spacing: 5px;
+  padding: 10px 10px;
+}
+
+.appmenu-categories-applications-box {
+  spacing: 15px;
+}
+
+.appmenu-categories-applications-box:top {
+  padding-top: 5px;
+}
+
+.appmenu-applications-box {
+  padding-right: 5px;
+}
+
+.appmenu-search-box {
+  spacing: 10px;
+}
+
 .appmenu-sidebar {
-  padding: 10px 0;
+  padding: 10px 0px;
   color: white;
   background-color: rgba(31, 31, 31, 0.8);
   border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  border-right-width: 1px;
+  border-color: rgba(255, 255, 255, 0.12);
   border-radius: 0;
 }
 
@@ -1653,6 +1691,34 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .appmenu-sidebar .appmenu-system-button-shutdown:hover {
   background-color: #D93025;
+}
+
+.appmenu-system-box {
+  spacing: 10px;
+}
+
+.appmenu-sidebar-button {
+  padding: 3px 6px 3px 6px;
+  margin: 0 10px 0 10px;
+}
+
+.appmenu-system-button {
+  padding: 8.4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.appmenu-system-button-shutdown {
+  background-color: #D93025;
+}
+
+.appmenu-system-button-shutdown:hover {
+  background-color: #D93025;
+}
+
+.appmenu-system-button-lock:hover, .appmenu-system-button-logout:hover {
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 .appmenu-sidebar-button,
@@ -1683,21 +1749,45 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   border-radius: 0;
 }
 
+.appmenu-application-button-label,
+.appmenu-category-button-label {
+  padding: 0;
+}
+
+.appmenu-application-button:highlighted,
+.appmenu-application-button-selected:highlighted {
+  font-weight: bold;
+}
+
 .appmenu-application-button-description,
 .appmenu-category-button-greyed {
   color: rgba(255, 255, 255, 0.7);
 }
 
+.appmenu-category-button-greyed {
+  font-style: italic;
+}
+
+.appmenu-category-button-greyed StIcon {
+  opacity: 0.5;
+}
+
 .appmenu-search-entry-icon {
+  icon-size: 1.091em;
   color: rgba(0, 0, 0, 0.6);
 }
 
 #appmenu-search-entry {
+  min-height: 22px;
+  padding: 6px 9px;
+  caret-size: 1px;
   color: rgba(0, 0, 0, 0.87);
   background-color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 0;
   caret-color: rgba(0, 0, 0, 0.87);
+  selection-background-color: #FFFFFF;
+  selected-color: rgba(0, 0, 0, 0.87);
 }
 
 #appmenu-search-entry:focus, #appmenu-search-entry:hover {

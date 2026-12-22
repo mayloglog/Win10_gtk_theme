@@ -1469,24 +1469,46 @@ StScrollBar {
 
 //
 // Win10 Start Menu (menu@cinnamon.org / .appmenu-*)
+// Layout/sizing mirrors Cinnamon 6.8's default theme so icons, search entry
+// and power buttons keep their correct proportions; only colors are themed.
 //
-.appmenu-background {
-  .popup-menu-content {
-    padding: 0;
-    margin: 0;
-    color: $appmenu-text;
-    background-color: $appmenu-bg;
-    border-radius: 0;
-    box-shadow: 0 5px 12px rgba(black, 0.35);
-  }
+.appmenu-category-button-greyed,
+.appmenu-category-button-selected,
+.appmenu-category-button,
+.appmenu-application-button-selected,
+.appmenu-application-button,
+.appmenu-sidebar-button {
+  padding: 6px;
+  spacing: 4px;
+  border-radius: 0;
 }
 
-.appmenu-sidebar {
-  padding: 10px 0;
+.appmenu-background .popup-menu-content {
+  padding: 0;
+  margin: 0;
   color: $appmenu-text;
   background-color: $appmenu-bg;
   border: none;
-  border-right: 1px solid on($appmenu-bg, divider);
+  border-radius: 0;
+  box-shadow: 0 5px 12px rgba(black, 0.35);
+}
+
+.appmenu-main-box { spacing: 10px; }
+.appmenu-right-box { spacing: 5px; padding: 10px 10px; }
+.appmenu-categories-applications-box {
+  spacing: 15px;
+  &:top { padding-top: 5px; }
+}
+.appmenu-applications-box { padding-right: 5px; }
+.appmenu-search-box { spacing: 10px; }
+
+.appmenu-sidebar {
+  padding: 10px 0px;
+  color: $appmenu-text;
+  background-color: $appmenu-bg;
+  border: none;
+  border-right-width: 1px;
+  border-color: on($appmenu-bg, divider);
   border-radius: 0;
 
   .appmenu-system-button {
@@ -1503,6 +1525,26 @@ StScrollBar {
       &:hover { background-color: $destructive; }
     }
   }
+}
+
+.appmenu-system-box { spacing: 10px; }
+
+.appmenu-sidebar-button {
+  padding: 3px 6px 3px 6px;
+  margin: 0 10px 0 10px;
+}
+
+.appmenu-system-button {
+  padding: 8.4px;
+  border: 1px solid on($appmenu-bg, divider);
+  border-radius: 0;
+  background-color: on($appmenu-bg, divider);
+
+  &-shutdown {
+    background-color: $error;
+    &:hover { background-color: $destructive; }
+  }
+  &-lock:hover, &-logout:hover { background-color: on($appmenu-bg, track); }
 }
 
 .appmenu-sidebar-button,
@@ -1529,21 +1571,37 @@ StScrollBar {
   border-radius: 0;
 }
 
+.appmenu-application-button-label,
+.appmenu-category-button-label { padding: 0; }
+
+.appmenu-application-button:highlighted,
+.appmenu-application-button-selected:highlighted { font-weight: bold; }
+
 .appmenu-application-button-description,
 .appmenu-category-button-greyed {
   color: $appmenu-text-secondary;
 }
+.appmenu-category-button-greyed {
+  font-style: italic;
+  StIcon { opacity: 0.5; }
+}
 
 .appmenu-search-entry-icon {
+  icon-size: 1.091em;
   color: on($appmenu-search-bg, secondary);
 }
 
 #appmenu-search-entry {
+  min-height: 22px;
+  padding: 6px 9px;
+  caret-size: 1px;
   color: on($appmenu-search-bg);
   background-color: $appmenu-search-bg;
   border: 1px solid on($appmenu-bg, divider);
   border-radius: 0;
   caret-color: on($appmenu-search-bg);
+  selection-background-color: $appmenu-selected;
+  selected-color: $appmenu-selected-text;
 
   &:focus, &:hover {
     color: on($appmenu-search-bg);
