@@ -134,6 +134,18 @@ $blur_opacity:                          if($variant == 'light', 0.85, 0.5);
   $titlebar-backdrop:                   mix($titlebar-color, #9A9A9A, 45%);
 }
 
+// Win10 Cinnamon Start Menu (appmenu)
+// Dark: whole surface = inactive window (backdrop) color, selected item = accent color
+// Light: whole surface = semi-transparent panel color, selected item = opaque white
+$appmenu-bg:                            if($variant == 'dark', $titlebar-backdrop, $panel);
+$appmenu-selected:                      if($variant == 'dark', if($titlebar-color, $titlebar-color, $primary), #FFFFFF);
+$appmenu-text:                          on($appmenu-bg);
+$appmenu-text-secondary:                on($appmenu-bg, secondary);
+$appmenu-text-disabled:                 on($appmenu-bg, disabled);
+$appmenu-selected-text:                 on($appmenu-selected);
+$appmenu-hover:                         on($appmenu-bg, divider);
+$appmenu-search-bg:                     if($variant == 'dark', rgba(black, 0.28), #FFFFFF);
+
 //
 // Misc colors
 //

@@ -1467,6 +1467,94 @@ StScrollBar {
   color: $text;
 }
 
+//
+// Win10 Start Menu (menu@cinnamon.org / .appmenu-*)
+//
+.appmenu-background {
+  .popup-menu-content {
+    padding: 0;
+    margin: 0;
+    color: $appmenu-text;
+    background-color: $appmenu-bg;
+    border-radius: 0;
+    box-shadow: 0 5px 12px rgba(black, 0.35);
+  }
+}
+
+.appmenu-sidebar {
+  padding: 10px 0;
+  color: $appmenu-text;
+  background-color: $appmenu-bg;
+  border: none;
+  border-right: 1px solid on($appmenu-bg, divider);
+  border-radius: 0;
+
+  .appmenu-system-button {
+    color: $appmenu-text;
+    background-color: on($appmenu-bg, divider);
+    border-color: on($appmenu-bg, divider);
+
+    &:hover { background-color: on($appmenu-bg, track); }
+
+    &-shutdown {
+      color: white;
+      background-color: $error;
+      border-color: $error;
+      &:hover { background-color: $destructive; }
+    }
+  }
+}
+
+.appmenu-sidebar-button,
+.appmenu-favorites-button,
+.appmenu-places-button,
+.appmenu-category-button,
+.appmenu-application-button {
+  color: $appmenu-text;
+  border: none;
+  border-radius: 0;
+
+  &:hover {
+    color: $appmenu-text;
+    background-color: $appmenu-hover;
+  }
+}
+
+.appmenu-application-button-selected,
+.appmenu-category-button-selected,
+.appmenu-sidebar-button:active {
+  color: $appmenu-selected-text;
+  background-color: $appmenu-selected;
+  border: none;
+  border-radius: 0;
+}
+
+.appmenu-application-button-description,
+.appmenu-category-button-greyed {
+  color: $appmenu-text-secondary;
+}
+
+.appmenu-search-entry-icon {
+  color: on($appmenu-search-bg, secondary);
+}
+
+#appmenu-search-entry {
+  color: on($appmenu-search-bg);
+  background-color: $appmenu-search-bg;
+  border: 1px solid on($appmenu-bg, divider);
+  border-radius: 0;
+  caret-color: on($appmenu-search-bg);
+
+  &:focus, &:hover {
+    color: on($appmenu-search-bg);
+    background-color: $appmenu-search-bg;
+    border-color: if($variant == 'dark', $appmenu-selected, $primary);
+  }
+
+  StLabel.hint-text { color: on($appmenu-search-bg, secondary); }
+  StIcon { color: on($appmenu-search-bg, secondary); }
+}
+
 // Context menu (at the moment only for favorites)
 // .menu-context-menu { }
 

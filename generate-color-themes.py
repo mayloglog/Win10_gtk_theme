@@ -40,12 +40,14 @@ COLOR_SETS = [
         ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk-dark.css"),
         ("gtk/4.0/gtk-Light-compact.scss", "gtk-4.0/gtk.css"),
         ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk-dark.css"),
+        ("cinnamon/cinnamon-Light-compact.scss", "cinnamon/cinnamon.css"),
     ]),
     (THEME_NAME + "-Dark-compact", THEME_NAME + "-Dark-", [
         ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk.css"),
         ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk-dark.css"),
         ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk.css"),
         ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk-dark.css"),
+        ("cinnamon/cinnamon-Dark-compact.scss", "cinnamon/cinnamon.css"),
     ]),
 ]
 

@@ -29,6 +29,16 @@ VARIANTS = [
     ("-Dark-compact", "-Dark", "-compact"),
 ]
 
+# (theme suffix, cinnamon scss basename)
+CINNAMON_VARIANTS = [
+    ("", "cinnamon"),
+    ("-compact", "cinnamon-compact"),
+    ("-Light", "cinnamon-Light"),
+    ("-Light-compact", "cinnamon-Light-compact"),
+    ("-Dark", "cinnamon-Dark"),
+    ("-Dark-compact", "cinnamon-Dark-compact"),
+]
+
 
 def dest_dir():
     xdg = os.environ.get("XDG_DATA_HOME")
@@ -94,9 +104,10 @@ def apply_color(hexval, refresh=True, install=True):
     hexval = normalize_hex(hexval) if hexval else None
     set_tweaks_color(hexval)
 
-    # Compile all GTK3 / GTK4 variants into the repository (so ./install.sh stays in sync)
+    # Compile all GTK3 / GTK4 / Cinnamon variants into the repository (so ./install.sh stays in sync)
     gtk3 = {}
     gtk4 = {}
+    cinnamon = {}
     for suffix, color, size in VARIANTS:
         for gtkver, bucket in (("3.0", gtk3), ("4.0", gtk4)):
             name = "gtk%s%s.scss" % (color, size)
@@ -105,6 +116,13 @@ def apply_color(hexval, refresh=True, install=True):
             if os.path.isfile(src):
                 compile_scss(src, dst)
                 bucket[(suffix, color, size)] = dst
+
+    for suffix, basename in CINNAMON_VARIANTS:
+        src = os.path.join(SRC_DIR, "cinnamon", basename + ".scss")
+        dst = os.path.join(SRC_DIR, "cinnamon", basename + ".css")
+        if os.path.isfile(src):
+            compile_scss(src, dst)
+            cinnamon[suffix] = dst
 
     # Keep GTK2 source gtkrc files in sync for future installs
     fg = "#212121" if not hexval else ("#212121" if _brightness(hexval) >= 156 else "#FFFFFF")
@@ -128,6 +146,9 @@ def apply_color(hexval, refresh=True, install=True):
                     shutil.copyfile(normal, os.path.join(theme_dir, "gtk-" + gtkver, "gtk.css"))
                 if dark:
                     shutil.copyfile(dark, os.path.join(theme_dir, "gtk-" + gtkver, "gtk-dark.css"))
+            cin_css = cinnamon.get(suffix)
+            if cin_css:
+                shutil.copyfile(cin_css, os.path.join(theme_dir, "cinnamon", "cinnamon.css"))
             update_gtkrc(os.path.join(theme_dir, "gtk-2.0", "gtkrc"), hexval, fg)
             recolor_theme_thumbnails(theme_dir, hexval, dark=(color == "-Dark"), src_dir=SRC_DIR)
 
@@ -145,6 +166,11 @@ def apply_color(hexval, refresh=True, install=True):
             time.sleep(0.3)
             for schema in ("org.cinnamon.desktop.interface", "org.gnome.desktop.interface"):
                 gsettings("set", schema, "gtk-theme", "'%s'" % current)
+        cin_theme = gsettings("get", "org.cinnamon.theme", "name")
+        if cin_theme.startswith(THEME_NAME):
+            gsettings("set", "org.cinnamon.theme", "name", "'Adwaita'")
+            time.sleep(0.3)
+            gsettings("set", "org.cinnamon.theme", "name", "'%s'" % cin_theme)
         wm_theme = gsettings("get", "org.cinnamon.desktop.wm.preferences", "theme")
         if wm_theme.startswith(THEME_NAME):
             time.sleep(0.15)
