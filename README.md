@@ -8,9 +8,17 @@ Pick your color directly in **System Settings → Themes**: 35 Windows accent co
 
 ## Installation
 
-### Option 1: deb package (recommended for Debian / Ubuntu)
+### Option 1: One-command system install (recommended for ISO building / multi-user)
 
-Install the prebuilt `.deb` package to make the themes available system-wide under `/usr/share/themes`:
+```sh
+sudo ./install.sh
+```
+
+Running as root installs all 76 themes at once — 6 base variants plus 70 accent color schemes (35 colors × light/dark) — into `/usr/share/themes`. They are shared system-wide, so any newly created user can pick them right away in System Settings → Themes. Requires `python3` plus `sassc` or `python3-sass` to compile the accent CSS (on Ubuntu/Debian: `sudo apt install sassc python3-sass`).
+
+### Option 2: deb package (Debian / Ubuntu)
+
+Install the prebuilt `.deb` package, which also places the themes under `/usr/share/themes`:
 
 ```sh
 sudo dpkg -i win10-gtk-theme_1.0_all.deb
@@ -22,14 +30,13 @@ To build the deb package yourself from source:
 ./scripts/build-deb.sh 1.0
 ```
 
-### Option 2: Install from source for the current user
+### Option 3: Install for the current user only (no root required)
 
 ```sh
-./install.sh -n Win10
-python3 scripts/generate-color-themes.py
+./install.sh
 ```
 
-The first command installs the 6 base theme variants; the second generates all 70 accent color schemes (35 colors × light/dark) into `~/.themes`.
+When run as a regular user, all 76 themes are installed into `~/.themes`.
 
 ### Activating the theme
 

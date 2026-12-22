@@ -44,6 +44,8 @@ def dest_dir():
     xdg = os.environ.get("XDG_DATA_HOME")
     if xdg:
         return os.path.join(xdg, "themes")
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        return "/usr/share/themes"
     return os.path.expanduser("~/.themes")
 
 

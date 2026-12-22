@@ -45,7 +45,7 @@ THEMES="$STAGE/usr/share/themes"
 mkdir -p "$STAGE/DEBIAN" "$THEMES"
 
 echo "== 安装 6 个基础主题到打包目录..."
-XDG_DATA_HOME="$STAGE/usr/share" bash "$REPO_DIR/install.sh" -n Win10 -d "$THEMES" >/dev/null
+WIN10_SKIP_COLORS=1 XDG_DATA_HOME="$STAGE/usr/share" bash "$REPO_DIR/install.sh" -n Win10 -d "$THEMES" >/dev/null
 
 echo "== 生成 70 个亮/暗强调色主题..."
 XDG_DATA_HOME="$STAGE/usr/share" python3 "$SCRIPT_DIR/generate-color-themes.py" >/dev/null

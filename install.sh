@@ -91,6 +91,13 @@ OPTIONS:
                           square:   square windows button
 
   -h, --help              Show help
+
+NOTES:
+  By default this script also generates all 70 Windows accent color themes
+  (35 colors x light/dark) into the same destination directory. When run as root
+  the destination is /usr/share/themes, so all users (including new accounts)
+  can pick them in System Settings -> Themes.
+  Set WIN10_SKIP_COLORS=1 to skip color theme generation.
 EOF
 }
 
@@ -804,6 +811,36 @@ link_theme() {
   done
 }
 
+install_color_themes() {
+  local target="${dest:-$DEST_DIR}"
+  local gen="$REPO_DIR/scripts/generate-color-themes.py"
+
+  if [[ -n "${WIN10_SKIP_COLORS:-}" ]]; then
+    echo "== 已设置 WIN10_SKIP_COLORS，跳过 70 套强调色主题生成"
+    return 0
+  fi
+  if [[ "${name:-$THEME_NAME}" != "$THEME_NAME" ]]; then
+    echo "== 自定义主题名 '${name:-$THEME_NAME}'，跳过 70 套强调色主题生成"
+    return 0
+  fi
+  if [[ ! -f "$gen" ]]; then
+    echo "== 未找到 $gen，跳过 70 套强调色主题生成"
+    return 0
+  fi
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "== 未找到 python3，跳过 70 套强调色主题生成"
+    return 0
+  fi
+  if ! command -v sassc >/dev/null 2>&1 && ! python3 -c "import sass" 2>/dev/null; then
+    echo "== 缺少 sassc 或 Python libsass，跳过 70 套强调色主题生成"
+    echo "   Ubuntu/Debian 可执行: sudo apt install sassc python3-sass"
+    return 0
+  fi
+
+  echo "== 生成 70 套 Windows 强调色主题到 $target ..."
+  python3 "$gen" --dest "$target" --no-gsettings
+}
+
 if [[ "$uninstall" == 'true' ]]; then
   if [[ "$libadwaita" == 'true' ]]; then
     echo -e "\nUninstall ${HOME}/.config/gtk-4.0 links ..."
@@ -813,6 +850,8 @@ if [[ "$uninstall" == 'true' ]]; then
   fi
 else
    clean_theme && install_theme
+
+   install_color_themes
 
    if [[ "$libadwaita" == 'true' ]]; then
      uninstall_link && link_theme

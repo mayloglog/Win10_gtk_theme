@@ -246,21 +246,29 @@ def main():
     p.add_argument("--dark-only", action="store_true", help="仅生成暗色主题")
     p.add_argument("--lang", choices=("en", "zh", "auto"), default="en",
                    help="主题文件夹显示语言：en=英文(默认)、zh=中文、auto=按当前系统语言")
+    p.add_argument("--dest", help="主题安装目录（默认按 XDG_DATA_HOME/用户目录/root 判断）")
+    p.add_argument("--no-gsettings", action="store_true",
+                   help="不改动当前用户的 gsettings 主题设置（ISO/打包场景推荐）")
     args = p.parse_args()
 
     lang = detect_lang() if args.lang == "auto" else args.lang
-    base = dest_dir()
+    base = args.dest or dest_dir()
     if args.clean:
         print("已归档 %d 个旧颜色主题" % clean_generated(base))
     only = set(args.only) if args.only else None
-    if only is None:
-        mapping = migrate_existing(base, lang)
-        if mapping:
-            print("已重命名 %d 个主题文件夹为 %s 名称" % (len(mapping), lang))
-        sync_gsettings(mapping)
-    created = generate(base, only, light=not args.dark_only, dark=not args.light_only,
-                       lang=lang)
-    print("共生成 %d 个颜色主题于 %s (lang=%s)" % (len(created), base, lang))
+    try:
+        if only is None:
+            mapping = migrate_existing(base, lang)
+            if mapping:
+                print("已重命名 %d 个主题文件夹为 %s 名称" % (len(mapping), lang))
+            if not args.no_gsettings:
+                sync_gsettings(mapping)
+        created = generate(base, only, light=not args.dark_only, dark=not args.light_only,
+                           lang=lang)
+        print("共生成 %d 个颜色主题于 %s (lang=%s)" % (len(created), base, lang))
+    finally:
+        # Restore the default accent in the temporary tweaks file so the repo stays clean.
+        set_tweaks_color("#0078D7")
 
 
 if __name__ == "__main__":

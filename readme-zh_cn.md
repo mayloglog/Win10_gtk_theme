@@ -8,9 +8,17 @@
 
 ## 安装
 
-### 方式一：deb 包（推荐，适用于 Debian / Ubuntu）
+### 方式一：一键安装到系统（推荐，适合定制 ISO / 多用户）
 
-直接安装编译好的 `.deb` 包，主题会安装到 `/usr/share/themes`，全系统可用：
+```sh
+sudo ./install.sh
+```
+
+以管理员权限运行即可一次装好 6 个基础主题 + 35 种强调色 × 亮 / 暗共 70 套配色（合计 76 套）到 `/usr/share/themes`，全系统共享，之后新建的用户也能直接在主题设置里选用。需要 `python3` 以及 `sassc` 或 `python3-sass` 来编译配色 CSS（Ubuntu/Debian 可执行 `sudo apt install sassc python3-sass`）。
+
+### 方式二：deb 包（适用于 Debian / Ubuntu）
+
+直接安装编译好的 `.deb` 包，主题同样安装到 `/usr/share/themes`：
 
 ```sh
 sudo dpkg -i win10-gtk-theme_1.0_all.deb
@@ -22,14 +30,13 @@ sudo dpkg -i win10-gtk-theme_1.0_all.deb
 ./scripts/build-deb.sh 1.0
 ```
 
-### 方式二：从源码安装到当前用户
+### 方式三：仅安装到当前用户（无需管理员权限）
 
 ```sh
-./install.sh -n Win10
-python3 scripts/generate-color-themes.py
+./install.sh
 ```
 
-第一行安装 6 个基础主题变体，第二行生成 35 种强调色 × 亮 / 暗共 70 套配色主题，安装到 `~/.themes`。
+普通用户运行时会装到 `~/.themes`，同样包含全部 76 套主题。
 
 ### 启用主题
 
