@@ -2829,15 +2829,23 @@ scale {
     background-size: auto;
     background-position: center;
 
-    @each $s, $as in ('', ''),
-                     (':hover', '-hover'),
-                     (':active', '-active'),
-                     (':disabled', '-disabled') {
-      &#{$s} {
-        $_url: 'assets/scale-slider#{$as}#{$asset-suffix}';
+    // Win10: draw the knob with CSS so the accent dot follows $titlebar-color
+    // (the bundled scale-slider*.png assets hard-code #00A0D7)
+    $_knob_bg: if($variant == 'light', #FFFFFF, #3C3C3C);
+    $_knob_dot: if($titlebar-color, $titlebar-color, #00A0D7);
+    $_knob_disabled: if($variant == 'light', #BDBDBD, #767676);
+    background-image: radial-gradient(circle closest-side, #{$_knob_dot} 0%, #{$_knob_dot} 40%, #{$_knob_bg} 42%, #{$_knob_bg} 84%, transparent 86%);
 
-        background-image: -gtk-scaled(url('#{$_url}.png'), url('#{$_url}@2.png'));
-      }
+    &:hover {
+      background-image: radial-gradient(circle closest-side, #{$_knob_dot} 0%, #{$_knob_dot} 50%, #{$_knob_bg} 52%, #{$_knob_bg} 84%, transparent 86%);
+    }
+
+    &:active {
+      background-image: radial-gradient(circle closest-side, #{$_knob_dot} 0%, #{$_knob_dot} 55%, #{$_knob_bg} 57%, #{$_knob_bg} 84%, transparent 86%);
+    }
+
+    &:disabled {
+      background-image: radial-gradient(circle closest-side, #{$_knob_disabled} 0%, #{$_knob_disabled} 40%, #{$_knob_bg} 42%, #{$_knob_bg} 84%, transparent 86%);
     }
   }
 

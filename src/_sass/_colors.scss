@@ -94,8 +94,9 @@
 //
 // Basic colors
 //
-$primary:                               #4bc8ff;
-$entry-highlight:                       lighten($primary, 25%);
+// Win10: global accent (paths, sliders, selections, etc.) follows the titlebar color
+$primary:                               if($titlebar-color, $titlebar-color, #4bc8ff);
+$entry-highlight:                       if($titlebar-color, lighten($titlebar-color, 25%), lighten($primary, 25%));
 $drop_target_color:                     #FF7043;
 
 $background:                            if($variant == 'light', #F2F2F2, #333333);

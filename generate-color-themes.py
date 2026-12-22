@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Generate one Win10 theme folder per Windows accent color for direct selection in Cinnamon Themes."""
+"""Generate one Win10 theme folder per Windows accent color for direct selection in Cinnamon Themes.
+
+Both light and dark bases are generated:
+  Win10-01-金黄 ... Win10-35-棕灰          (light)
+  Win10-Dark-01-金黄 ... Win10-Dark-35-棕灰 (dark)
+
+Generation is idempotent: existing folders are updated in place via atomic rename
+(os.replace) so shared hardlinks to the base template are never broken by bulk deletes.
+"""
 
 import argparse
 import importlib.util
@@ -7,6 +15,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, REPO_DIR)
@@ -22,107 +31,155 @@ set_tweaks_color = atc.set_tweaks_color
 update_gtkrc = atc.update_gtkrc
 from win10_colors import WINDOWS_COLORS
 SRC_DIR = os.path.join(REPO_DIR, "src")
-BASE_VARIANT = THEME_NAME + "-Light-compact"
-THEME_PREFIX = THEME_NAME + "-"
 
-# (scss filename, installed css target)
-BUILD_TARGETS = [
-    ("gtk/3.0/gtk-Light-compact.scss", "gtk-3.0/gtk.css"),
-    ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk-dark.css"),
-    ("gtk/4.0/gtk-Light-compact.scss", "gtk-4.0/gtk.css"),
-    ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk-dark.css"),
+# (template folder, generated folder prefix, [(scss source, installed css target), ...])
+COLOR_SETS = [
+    (THEME_NAME + "-Light-compact", THEME_NAME + "-", [
+        ("gtk/3.0/gtk-Light-compact.scss", "gtk-3.0/gtk.css"),
+        ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk-dark.css"),
+        ("gtk/4.0/gtk-Light-compact.scss", "gtk-4.0/gtk.css"),
+        ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk-dark.css"),
+    ]),
+    (THEME_NAME + "-Dark-compact", THEME_NAME + "-Dark-", [
+        ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk.css"),
+        ("gtk/3.0/gtk-Dark-compact.scss", "gtk-3.0/gtk-dark.css"),
+        ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk.css"),
+        ("gtk/4.0/gtk-Dark-compact.scss", "gtk-4.0/gtk-dark.css"),
+    ]),
 ]
 
 
-def theme_name_for(idx, cn):
-    return "%s%02d-%s" % (THEME_PREFIX, idx, cn)
+def theme_name_for(idx, cn, dark=False):
+    prefix = THEME_NAME + ("-Dark-" if dark else "-")
+    return "%s%02d-%s" % (prefix, idx, cn)
+
+
+def is_generated(entry):
+    """Match Win10-NN-* and Win10-Dark-NN-* color folders."""
+    if not entry.startswith(THEME_NAME + "-"):
+        return False
+    tail = entry[len(THEME_NAME + "-"):]
+    if tail.startswith("Dark-"):
+        tail = tail[len("Dark-"):]
+    return len(tail) > 3 and tail[:2].isdigit() and tail[2] == "-"
 
 
 def clean_generated(base):
-    removed = 0
-    for entry in os.listdir(base):
-        if not entry.startswith(THEME_PREFIX):
-            continue
-        tail = entry[len(THEME_PREFIX):]
-        # Generated color folders start with two digits, e.g. Win10-01-金黄
-        if len(tail) > 3 and tail[:2].isdigit() and tail[2] == "-":
-            shutil.rmtree(os.path.join(base, entry))
-            removed += 1
-    return removed
+    """Move old generated folders into a hidden backup dir (no bulk deletion)."""
+    old = [e for e in os.listdir(base) if is_generated(e)
+           and os.path.isdir(os.path.join(base, e))]
+    if not old:
+        return 0
+    backup = os.path.join(base, ".win10-color-backup-%d" % int(time.time()))
+    os.makedirs(backup, exist_ok=True)
+    for entry in old:
+        os.rename(os.path.join(base, entry), os.path.join(backup, entry))
+    return len(old)
 
 
-def write_index_theme(path, name):
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("[Desktop Entry]\n")
-        f.write("Type=X-GNOME-Metatheme\n")
-        f.write("Name=%s\n" % name)
-        f.write("Comment=Win10 square theme with Windows accent titlebar\n")
-        f.write("Encoding=UTF-8\n\n")
-        f.write("[X-GNOME-Metatheme]\n")
-        f.write("GtkTheme=%s\n" % name)
-        f.write("MetacityTheme=%s\n" % name)
-        f.write("IconTheme=Win11-dark\n")
-        f.write("CursorTheme=DMZ-White\n")
-        f.write("ButtonLayout=menu:minimize,maximize,close\n")
+def link_missing(src, dst):
+    """Hardlink files/dirs from src into dst without touching existing files."""
+    os.makedirs(dst, exist_ok=True)
+    for entry in os.scandir(src):
+        s, d = entry.path, os.path.join(dst, entry.name)
+        if entry.is_dir(follow_symlinks=False):
+            link_missing(s, d)
+        elif not os.path.exists(d):
+            try:
+                os.link(s, d)
+            except OSError:
+                shutil.copy2(s, d)
 
 
-def generate(base, only=None):
-    template = os.path.join(base, BASE_VARIANT)
-    if not os.path.isdir(template):
-        raise RuntimeError("请先安装基础主题: ./install.sh -n %s" % THEME_NAME)
+def write_file(path, data):
+    """Atomically replace path with data (breaks hardlink without unlink)."""
+    tmp = path + ".tmp"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+
+
+def write_index_theme(path, name, dark=False):
+    text = (
+        "[Desktop Entry]\n"
+        "Type=X-GNOME-Metatheme\n"
+        "Name=%s\n"
+        "Comment=Win10 square theme with Windows accent titlebar%s\n"
+        "Encoding=UTF-8\n\n"
+        "[X-GNOME-Metatheme]\n"
+        "GtkTheme=%s\n"
+        "MetacityTheme=%s\n"
+        "IconTheme=Win11-dark\n"
+        "CursorTheme=DMZ-White\n"
+        "ButtonLayout=menu:minimize,maximize,close\n"
+    ) % (name, " (dark)" if dark else "", name, name)
+    write_file(path, text.encode("utf-8"))
+
+
+def generate(base, only=None, light=True, dark=True):
+    for template, _prefix, _targets in COLOR_SETS:
+        if not os.path.isdir(os.path.join(base, template)):
+            raise RuntimeError("请先安装基础主题: ./install.sh -n %s" % THEME_NAME)
 
     created = []
     for idx, (hexval, cn, _en) in enumerate(WINDOWS_COLORS, 1):
         if only and idx not in only:
             continue
-        name = theme_name_for(idx, cn)
-        target = os.path.join(base, name)
-        if os.path.isdir(target):
-            shutil.rmtree(target)
-
-        # Hardlink all shared assets (tiny disk footprint, real directories)
-        shutil.copytree(template, target, copy_function=os.link)
-
-        # Compile color-specific CSS in a temp dir and replace (unlink first to break hardlinks)
         set_tweaks_color(hexval)
+        cache = {}
         with tempfile.TemporaryDirectory() as tmp:
-            for scss_rel, css_rel in BUILD_TARGETS:
-                src = os.path.join(SRC_DIR, scss_rel)
-                tmp_css = os.path.join(tmp, os.path.basename(css_rel))
-                compile_scss(src, tmp_css)
-                dst = os.path.join(target, css_rel)
-                if os.path.exists(dst):
-                    os.unlink(dst)
-                shutil.copyfile(tmp_css, dst)
+            for template, prefix, targets in COLOR_SETS:
+                is_dark = prefix.endswith("Dark-")
+                if (is_dark and not dark) or (not is_dark and not light):
+                    continue
+                name = theme_name_for(idx, cn, dark=is_dark)
+                target = os.path.join(base, name)
+                tpl = os.path.join(base, template)
+                if os.path.isdir(target):
+                    link_missing(tpl, target)
+                else:
+                    shutil.copytree(tpl, target, copy_function=os.link)
 
-        fg = "#212121" if _brightness(hexval) >= 156 else "#FFFFFF"
-        gtkrc = os.path.join(target, "gtk-2.0", "gtkrc")
-        if os.path.exists(gtkrc):
-            os.unlink(gtkrc)
-        shutil.copyfile(os.path.join(SRC_DIR, "gtk-2.0", "gtkrc"), gtkrc)
-        update_gtkrc(gtkrc, hexval, fg)
+                for scss_rel, css_rel in targets:
+                    if scss_rel not in cache:
+                        tmp_css = os.path.join(tmp, "%02d-%s.css" % (idx, os.path.basename(scss_rel)))
+                        compile_scss(os.path.join(SRC_DIR, scss_rel), tmp_css)
+                        with open(tmp_css, "rb") as f:
+                            cache[scss_rel] = f.read()
+                    write_file(os.path.join(target, css_rel), cache[scss_rel])
 
-        index = os.path.join(target, "index.theme")
-        if os.path.exists(index):
-            os.unlink(index)
-        write_index_theme(index, name)
+                fg = "#212121" if _brightness(hexval) >= 156 else "#FFFFFF"
+                gtkrc = os.path.join(target, "gtk-2.0", "gtkrc")
+                with open(os.path.join(SRC_DIR, "gtk-2.0", "gtkrc"), "rb") as f:
+                    gtkrc_data = f.read()
+                tmp_rc = os.path.join(tmp, "gtkrc-%d" % idx)
+                with open(tmp_rc, "wb") as f:
+                    f.write(gtkrc_data)
+                update_gtkrc(tmp_rc, hexval, fg)
+                with open(tmp_rc, "rb") as f:
+                    write_file(gtkrc, f.read())
 
-        created.append((name, hexval, cn))
-        print("%2d  %-20s %s %s" % (idx, name, hexval, cn))
+                write_index_theme(os.path.join(target, "index.theme"), name, dark=is_dark)
+
+                created.append((name, hexval, cn))
+                print("%2d  %-26s %s %s" % (idx, name, hexval, cn))
 
     return created
 
 
 def main():
-    p = argparse.ArgumentParser(description="生成 35 个 Windows 颜色主题文件夹")
-    p.add_argument("--clean", action="store_true", help="先删除已生成的颜色主题")
+    p = argparse.ArgumentParser(description="生成亮色与暗色各 35 个 Windows 颜色主题文件夹")
+    p.add_argument("--clean", action="store_true", help="先把旧颜色主题移到隐藏备份目录")
     p.add_argument("--only", type=int, nargs="*", help="仅生成指定序号(1-35)")
+    p.add_argument("--light-only", action="store_true", help="仅生成亮色主题")
+    p.add_argument("--dark-only", action="store_true", help="仅生成暗色主题")
     args = p.parse_args()
 
     base = dest_dir()
     if args.clean:
-        print("已清理 %d 个旧颜色主题" % clean_generated(base))
-    created = generate(base, set(args.only) if args.only else None)
+        print("已归档 %d 个旧颜色主题" % clean_generated(base))
+    created = generate(base, set(args.only) if args.only else None,
+                       light=not args.dark_only, dark=not args.light_only)
     print("共生成 %d 个颜色主题于 %s" % (len(created), base))
 
 

@@ -3,17 +3,22 @@
 在 [Win11-gtk-theme](https://github.com/mayloglog/Win11-gtk-theme) 基础上改为 Windows 10 风格：
 
 - **直角标题栏**：取消窗口/标题栏圆角（`$window-radius` / `$corner-radius` 归零），Metacity 窗口边框圆角归零，标题按钮改为方形；如需圆角仍可使用 `--tweaks round`。
-- **标题栏染色**：标题栏（GTK3/GTK4 CSD 与 Cinnamon/Muffin SSD 窗口）统一使用可选 Windows 强调色，文字颜色按亮度自动适配黑白。
-- **Nemo 白色功能栏**：仅标题栏染色，菜单栏、路径栏/工具栏与状态栏保持白色，文字自动使用深色，对照清晰。
+- **标题栏染色**：标题栏（GTK3/GTK4 CSD 与 Cinnamon/Muffin SSD 窗口）统一使用可选 Windows 强调色，文字颜色按亮度自动适配黑白；全局强调色（Nemo 路径下划线、缩放滑块、选中高亮等）同步匹配标题栏颜色。
+- **Nemo 纯净功能栏**：仅标题栏染色，菜单栏、路径栏/工具栏与状态栏保持主题底色（亮色为白、暗色为深灰）；路径下划线、侧边栏强调线与缩放滑块圆点均跟随标题栏强调色。
 - **独立主题名**：默认安装名 `Win10`（`Win10`、`Win10-Light`、`Win10-Dark` 及 `-compact` 变体），不会与本机已安装的 `Win11*` 冲突。
 
 ### 选择 Windows 标题栏颜色（推荐：直接在系统主题框中选）
 
-已按 Windows 设置中的 7×5 共 35 种强调色生成 **35 个独立主题文件夹**，命名为 `Win10-01-金黄` … `Win10-35-棕灰`，直接打开 **系统设置 → 主题 → 应用程序** 即可点选，无需运行任何脚本或重启：
+已按 Windows 设置中的 7×5 共 35 种强调色生成 **亮色与暗色各 35 个独立主题文件夹**：
+- 亮色：`Win10-01-金黄` … `Win10-35-棕灰`
+- 暗色：`Win10-Dark-01-金黄` … `Win10-Dark-35-棕灰`
+
+直接打开 **系统设置 → 主题 → 应用程序** 即可点选，无需运行任何脚本或重启：
 
 ```sh
-# 重新生成/更新这 35 个颜色主题（基础主题需先安装 ./install.sh -n Win10）
-python3 generate-color-themes.py --clean
+# 重新生成/更新亮色与暗色共 70 个颜色主题（基础主题需先安装 ./install.sh -n Win10）
+python3 generate-color-themes.py
+# 可选：--light-only / --dark-only / --only 15 / --clean（归档旧目录后重建）
 ```
 
 各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc 不同，几乎不额外占用磁盘。
