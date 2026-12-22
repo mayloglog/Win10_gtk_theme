@@ -1,45 +1,80 @@
 # Win10-gtk-theme
 
-一款 Windows 10 风格的桌面主题，提供经典的直角窗口、可自选的标题栏颜色，以及配套的亮色 / 暗色开始菜单。
+English | [简体中文](readme-zh_cn.md)
 
-在「系统设置 → 主题」中即可按颜色直接挑选，共 35 种 Windows 强调色 × 亮/暗两套，合计 70 套配色，无需额外配置。
+A plain Windows 10-inspired desktop theme, featuring classic square-cornered windows, authentic Windows 10 titlebar colors, and matching light / dark Start Menus.
 
-## 效果展示
+Pick your color directly in **System Settings → Themes**: 35 Windows accent colors × light and dark variants, 70 color schemes in total, with no extra configuration needed.
 
-### 亮色 · 经典蓝
+## Installation
 
-直角染色标题栏，Nemo 的菜单栏、路径栏与状态栏保持纯净白色，侧边栏强调线与缩放滑块随主题色变化。
+### Option 1: deb package (recommended for Debian / Ubuntu)
 
-![亮色 Nemo 效果](preview-01.jpg)
+Install the prebuilt `.deb` package to make the themes available system-wide under `/usr/share/themes`:
 
-开始菜单采用半透明白底，选中项与搜索框聚焦边框为当前主题色，选中项文字自动反色；左下角锁定、注销、关机为圆形按钮，关机为红色。
+```sh
+sudo dpkg -i win10-gtk-theme_1.0_all.deb
+```
 
-![亮色开始菜单效果](preview-02.jpg)
+To build the deb package yourself from source:
 
-### 暗色 · 正红
+```sh
+./scripts/build-deb.sh 1.0
+```
 
-暗色窗口同样支持直角染色标题栏，功能栏保持深灰，强调色随所选颜色同步。
+### Option 2: Install from source for the current user
 
-![暗色 Nemo 效果](preview-03.jpg)
+```sh
+./install.sh -n Win10
+python3 scripts/generate-color-themes.py
+```
 
-暗色开始菜单以不活动窗口色为底，选中项为当前主题色，文字自动反色，搭配圆形电源按钮与红色关机按钮。
+The first command installs the 6 base theme variants; the second generates all 70 accent color schemes (35 colors × light/dark) into `~/.themes`.
 
-![暗色开始菜单效果](preview-04.jpg)
+### Activating the theme
 
-## 主要特点
+Open **System Settings → Themes**:
 
-- **Win10 直角窗口**：标题栏与窗口按钮为方形直角，告别圆角。
-- **标题栏随心染色**：提供 35 种 Windows 强调色，标题栏、路径下划线、侧边栏强调线、滑块等细节同步匹配。
-- **纯净的 Nemo 功能栏**：仅标题栏染色，菜单栏、路径栏与状态栏保持主题底色；亮色为白、暗色为深灰。
-- **配套开始菜单**：亮 / 暗开始菜单均随主题色联动，选中项、说明文字、搜索框与圆形电源按钮完整适配。
-- **主题预览图同步**：主题选择器中的缩略图也按对应强调色绘制，所见即所得。
+- **Applications**: choose any `Win10-XX-Color` to change the titlebar and overall look by color.
+- **Desktop (Cinnamon theme)**: choose the same `Win10-XX-Color` so the Start Menu selection matches the titlebar accent.
+- **Window Borders (WM theme)**: set to any `Win10*` so every window titlebar follows the accent color.
 
-## 测试环境
+## Screenshots
 
-本主题**仅在 Cinnamon 6.8.7 桌面环境中测试过**，其他桌面环境或 Cinnamon 版本未做适配验证，如有差异请理解为环境区别。
+### Light · Classic Blue
 
-## 致谢与来源
+Square-cornered accented titlebar, with Nemo's menu bar, path bar and status bar kept clean white; sidebar accent line and zoom slider follow the theme color.
 
-本主题基于 [mayloglog/Win11-gtk-theme](https://github.com/mayloglog/Win11-gtk-theme) 微调而来，在此向原作者 **mayloglog** 致以诚挚感谢——正是其用心维护的原作为本项目提供了扎实的基础。
+![Light Nemo](preview-01.jpg)
 
-同时感谢开源社区与各位使用者的反馈和建议，让主题在细节上不断完善。若你发现任何问题或有改进想法，欢迎提出 issue 或贡献代码，共同把主题做得更好。
+The Start Menu uses a semi-transparent white background; the selected item and search bar focus border take the current accent color, with selected text automatically inverted. The lock, log out and shut down buttons at the bottom-left are circular, with a red shut down button.
+
+![Light Start Menu](preview-02.jpg)
+
+### Dark · Red
+
+Dark windows also support square-cornered accented titlebars, with the toolbar kept dark grey and the accent color synced to your choice.
+
+![Dark Nemo](preview-03.jpg)
+
+The dark Start Menu uses the inactive window color as its background, with the selected item in the current accent color and automatically inverted text, paired with circular power buttons and a red shut down button.
+
+![Dark Start Menu](preview-04.jpg)
+
+## Features
+
+- **Win10 square windows**: square-cornered titlebars and window buttons, no rounded corners.
+- **Customizable titlebar color**: 35 Windows accent colors, with matching path underlines, sidebar accent lines and sliders.
+- **Clean Nemo toolbar**: only the titlebar is tinted; the menu bar, path bar and status bar keep the theme's base color — white in light mode, dark grey in dark mode.
+- **Matching Start Menu**: both light and dark Start Menus follow the accent color, with fully adapted selection, description text, search box and circular power buttons.
+- **Synced theme previews**: the thumbnails in the theme chooser are drawn in the corresponding accent color, so what you see is what you get.
+
+## Tested Environment
+
+This theme has **only been tested on Cinnamon 6.8.7**. It has not been verified on other desktop environments or Cinnamon versions; please understand any differences as environment-specific.
+
+## Credits & Attribution
+
+This theme is a modified version based on [yeyushengfan258/Win11-gtk-theme](https://github.com/yeyushengfan258/Win11-gtk-theme). Sincere thanks to the original author **yeyushengfan258** — the well-maintained original work provided a solid foundation for this project.
+
+Thanks also to the open-source community and everyone who has provided feedback and suggestions, helping refine the details over time. If you find any issues or have ideas for improvement, please feel free to open an issue or contribute code to make the theme even better.
