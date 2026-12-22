@@ -1632,7 +1632,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 0;
   margin: 0;
   color: white;
-  background-color: #558bb5;
+  background-color: rgba(85, 139, 181, 0.98);
   border: none;
   border-radius: 0;
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
@@ -1666,7 +1666,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .appmenu-sidebar {
   padding: 10px 0px;
   color: white;
-  background-color: #558bb5;
+  background-color: rgba(85, 139, 181, 0.98);
   border: none;
   border-right-width: 1px;
   border-color: rgba(255, 255, 255, 0.12);
@@ -1685,12 +1685,12 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .appmenu-sidebar .appmenu-system-button-shutdown {
   color: white;
-  background-color: #F28B82;
-  border-color: #F28B82;
+  background-color: #C01C28;
+  border-color: #C01C28;
 }
 
 .appmenu-sidebar .appmenu-system-button-shutdown:hover {
-  background-color: #F28B82;
+  background-color: #D61F2D;
 }
 
 .appmenu-system-box {
@@ -1705,16 +1705,17 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .appmenu-system-button {
   padding: 8.4px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0;
+  border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.12);
 }
 
 .appmenu-system-button-shutdown {
-  background-color: #F28B82;
+  background-color: #C01C28;
+  border-color: #C01C28;
 }
 
 .appmenu-system-button-shutdown:hover {
-  background-color: #F28B82;
+  background-color: #D61F2D;
 }
 
 .appmenu-system-button-lock:hover, .appmenu-system-button-logout:hover {

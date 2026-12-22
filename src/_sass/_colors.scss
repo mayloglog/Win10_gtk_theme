@@ -136,8 +136,9 @@ $blur_opacity:                          if($variant == 'light', 0.85, 0.5);
 
 // Win10 Cinnamon Start Menu (appmenu)
 // Dark: whole surface = inactive window (backdrop) color, selected item = accent color
-// Light: whole surface = semi-transparent panel color, selected item = opaque white
-$appmenu-bg:                            if($variant == 'dark', $titlebar-backdrop, $panel);
+// Light: whole surface = panel color, selected item = opaque white
+// Both use 0.98 opacity, matching Win11-dark-compact's rgba(60, 60, 60, 0.98)
+$appmenu-bg:                            rgba(if($variant == 'dark', $titlebar-backdrop, $panel-solid), 0.98);
 $appmenu-selected:                      if($variant == 'dark', if($titlebar-color, $titlebar-color, $primary), #FFFFFF);
 $appmenu-text:                          on($appmenu-bg);
 $appmenu-text-secondary:                on($appmenu-bg, secondary);

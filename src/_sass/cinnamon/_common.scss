@@ -1520,9 +1520,9 @@ StScrollBar {
 
     &-shutdown {
       color: white;
-      background-color: $error;
-      border-color: $error;
-      &:hover { background-color: $destructive; }
+      background-color: #C01C28;
+      border-color: #C01C28;
+      &:hover { background-color: #D61F2D; }
     }
   }
 }
@@ -1537,12 +1537,13 @@ StScrollBar {
 .appmenu-system-button {
   padding: 8.4px;
   border: 1px solid on($appmenu-bg, divider);
-  border-radius: 0;
+  border-radius: 9999px;
   background-color: on($appmenu-bg, divider);
 
   &-shutdown {
-    background-color: $error;
-    &:hover { background-color: $destructive; }
+    background-color: #C01C28;
+    border-color: #C01C28;
+    &:hover { background-color: #D61F2D; }
   }
   &-lock:hover, &-logout:hover { background-color: on($appmenu-bg, track); }
 }
