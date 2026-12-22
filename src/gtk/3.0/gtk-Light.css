@@ -8206,37 +8206,79 @@ window.background.csd.thunar scrolledwindow.frame.sidebar.shortcuts-pane treevie
  * Nemo *
  ********/
 .nemo-window.background {
-  background-color: #0078D7;
+  background-color: #FFFFFF;
 }
 
 .nemo-window.background headerbar {
   background-color: #0078D7;
+  color: white;
 }
 
-.nemo-window.background menubar {
-  background-color: transparent;
+.nemo-window.background menubar,
+.nemo-window.background .menubar {
+  background-color: #FFFFFF;
+  color: rgba(0, 0, 0, 0.87);
+  box-shadow: inset 0 -1px rgba(0, 0, 0, 0.12);
 }
 
-.nemo-window.background menubar:backdrop {
-  background-color: transparent;
+.nemo-window.background menubar:backdrop,
+.nemo-window.background .menubar:backdrop {
+  background-color: #FFFFFF;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.nemo-window.background menubar > menuitem,
+.nemo-window.background .menubar > menuitem {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.nemo-window.background menubar > menuitem:hover,
+.nemo-window.background .menubar > menuitem:hover {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.nemo-window.background menubar > menuitem:backdrop,
+.nemo-window.background .menubar > menuitem:backdrop {
+  color: rgba(0, 0, 0, 0.26);
 }
 
 .nemo-window.background .primary-toolbar {
-  background-color: transparent;
+  background-color: #FFFFFF;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   padding: 6px 4px;
 }
 
 .nemo-window.background .primary-toolbar:backdrop {
-  background-color: transparent;
+  background-color: #FFFFFF;
 }
 
 .nemo-window.background .primary-toolbar entry {
+  background-color: #FFFFFF;
+  color: rgba(0, 0, 0, 0.87);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   min-height: 20px;
   margin: 0 2px;
 }
 
+.nemo-window.background .primary-toolbar entry:hover {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.nemo-window.background .primary-toolbar entry:focus {
+  box-shadow: inset 0 0 0 2px #cbefff;
+}
+
+.nemo-window.background .primary-toolbar entry:disabled {
+  background-color: #FAFAFA;
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.nemo-window.background .primary-toolbar entry image {
+  color: rgba(0, 0, 0, 0.6);
+}
+
 .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action) {
+  color: rgba(0, 0, 0, 0.6);
   margin: 0 2px;
   border-radius: 0px;
   min-height: 24px;
@@ -8244,24 +8286,50 @@ window.background.csd.thunar scrolledwindow.frame.sidebar.shortcuts-pane treevie
   padding: 3px;
 }
 
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):focus, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):hover, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):active, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):checked {
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):disabled {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop {
+  color: rgba(0, 0, 0, 0.26);
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop:focus, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop:hover, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop:active {
+  color: rgba(0, 0, 0, 0.6);
+}
+
 .nemo-window.background .primary-toolbar button.text-button {
   padding-left: 8px;
   padding-right: 8px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(0, 0, 0, 0.6);
   margin: 0;
 }
 
 .nemo-window.background .primary-toolbar button.text-button:hover, .nemo-window.background .primary-toolbar button.text-button:active, .nemo-window.background .primary-toolbar button.text-button:checked {
-  color: white;
+  color: rgba(0, 0, 0, 0.87);
 }
 
 .nemo-window.background .primary-toolbar button.text-button:disabled {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(0, 0, 0, 0.38);
 }
 
 .nemo-window.background .primary-toolbar button:not(.text-button):not(.image-button) {
   padding-left: 4px;
   padding-right: 4px;
+}
+
+.nemo-window.background statusbar {
+  background-color: #FFFFFF;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.nemo-window.background statusbar:backdrop {
+  background-color: #FFFFFF;
+  color: rgba(0, 0, 0, 0.26);
 }
 
 .nemo-window.background scrolledwindow.frame {

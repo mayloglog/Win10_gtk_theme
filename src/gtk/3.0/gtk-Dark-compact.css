@@ -8218,42 +8218,100 @@ window.background.csd.thunar scrolledwindow.frame.sidebar.shortcuts-pane treevie
  * Nemo *
  ********/
 .nemo-window.background {
-  background-color: #0078D7;
+  background-color: #3C3C3C;
 }
 
 .nemo-window.background headerbar {
   background-color: #0078D7;
+  color: white;
 }
 
-.nemo-window.background menubar {
-  background-color: transparent;
+.nemo-window.background menubar,
+.nemo-window.background .menubar {
+  background-color: #3C3C3C;
+  color: white;
+  box-shadow: inset 0 -1px rgba(255, 255, 255, 0.12);
 }
 
-.nemo-window.background menubar:backdrop {
-  background-color: transparent;
+.nemo-window.background menubar:backdrop,
+.nemo-window.background .menubar:backdrop {
+  background-color: #3C3C3C;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nemo-window.background menubar > menuitem,
+.nemo-window.background .menubar > menuitem {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nemo-window.background menubar > menuitem:hover,
+.nemo-window.background .menubar > menuitem:hover {
+  color: white;
+}
+
+.nemo-window.background menubar > menuitem:backdrop,
+.nemo-window.background .menubar > menuitem:backdrop {
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .nemo-window.background .primary-toolbar {
-  background-color: transparent;
+  background-color: #3C3C3C;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   padding: 4px 2px;
 }
 
 .nemo-window.background .primary-toolbar:backdrop {
-  background-color: transparent;
+  background-color: #3C3C3C;
 }
 
 .nemo-window.background .primary-toolbar entry {
+  background-color: #2B2B2B;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   min-height: 20px;
   margin: 0 2px;
 }
 
+.nemo-window.background .primary-toolbar entry:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.nemo-window.background .primary-toolbar entry:focus {
+  box-shadow: inset 0 0 0 2px #cbefff;
+}
+
+.nemo-window.background .primary-toolbar entry:disabled {
+  background-color: #303030;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.nemo-window.background .primary-toolbar entry image {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action) {
+  color: rgba(255, 255, 255, 0.7);
   margin: 0 2px;
   border-radius: 0px;
   min-height: 24px;
   min-width: 24px;
   padding: 2px;
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):focus, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):hover, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):active, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):checked {
+  color: white;
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):disabled {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop:focus, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop:hover, .nemo-window.background .primary-toolbar button:not(.text-button):not(.suggested-action):not(.destructive-action):backdrop:active {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .nemo-window.background .primary-toolbar button.text-button {
@@ -8274,6 +8332,16 @@ window.background.csd.thunar scrolledwindow.frame.sidebar.shortcuts-pane treevie
 .nemo-window.background .primary-toolbar button:not(.text-button):not(.image-button) {
   padding-left: 4px;
   padding-right: 4px;
+}
+
+.nemo-window.background statusbar {
+  background-color: #3C3C3C;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nemo-window.background statusbar:backdrop {
+  background-color: #3C3C3C;
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .nemo-window.background scrolledwindow.frame {

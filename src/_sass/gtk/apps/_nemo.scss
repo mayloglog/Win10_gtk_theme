@@ -8,60 +8,86 @@
 // https://github.com/linuxmint/nemo/blob/master/gresources/nemo-style-application.css
 
 .nemo-window.background {
-  @if $titlebar-color {
-    background-color: $titlebar;
-  } @else {
-    background-color: rgba($titlebar, 0.65);
-  }
+  // Win10: only the titlebar is accent-colored; menubar / pathbar / statusbar stay white
+  background-color: $surface;
 
   headerbar {
-    @if $titlebar-color {
-      background-color: $titlebar;
-    } @else {
-      background-color: rgba($titlebar, 0.65);
+    background-color: $titlebar;
+    color: $titlebar-text;
+  }
+
+  menubar,
+  .menubar {
+    background-color: $surface;
+    color: $text;
+    box-shadow: inset 0 -1px $divider;
+
+    &:backdrop { background-color: $surface; color: $text-secondary; }
+
+    > menuitem {
+      color: $text-secondary;
+
+      &:hover { color: $text; }
+
+      &:backdrop { color: $text-secondary-disabled; }
     }
   }
 
-  menubar {
-    background-color: transparent;
-
-    &:backdrop { background-color: transparent; }
-  }
-
   .primary-toolbar {
-    background-color: transparent;
+    background-color: $surface;
     border-bottom: 1px solid $divider;
     padding: $space-size $space-size - 2px;
-    // box-shadow: 0 3px 5px -2px rgba(black, 0.35), 0 1px 2px -1px rgba(black, 0.22);
 
-    &:backdrop { background-color: transparent; }
+    &:backdrop { background-color: $surface; }
 
     // FIXME: workaround for wrong size allocation of Nemo
     entry {
       @extend %titlebar-entry;
+      background-color: $base;
+      color: $text;
+      border: 1px solid $border;
       min-height: 20px;
       margin: 0 2px;
+
+      &:hover { box-shadow: inset 0 0 0 1px $border; }
+
+      &:focus { box-shadow: inset 0 0 0 2px $entry-highlight; }
+
+      &:disabled { background-color: $base-alt; color: $text-disabled; }
+
+      image { color: $text-secondary; }
     }
 
     button:not(.text-button):not(.suggested-action):not(.destructive-action) {
       @extend %titlebar-button;
+      color: $text-secondary;
       margin: 0 2px;
       border-radius: $corner-radius;
       min-height: 24px;
       min-width: 24px;
       padding: $space-size / 2;
+
+      &:focus, &:hover, &:active, &:checked { color: $text; }
+
+      &:disabled { color: $text-disabled; }
+
+      &:backdrop {
+        color: $text-secondary-disabled;
+
+        &:focus, &:hover, &:active { color: $text-secondary; }
+      }
     }
 
     // instead of .path-bar button
     button.text-button {
       padding-left: 8px;
       padding-right: 8px;
-      color: $titlebar-text-secondary;
+      color: $text-secondary;
       margin: 0;
 
-      &:hover, &:active, &:checked { color: $titlebar-text; }
+      &:hover, &:active, &:checked { color: $text; }
 
-      &:disabled { color: $titlebar-text-disabled; }
+      &:disabled { color: $text-disabled; }
     }
 
     // instead of .path-bar button.slider-button
@@ -69,6 +95,13 @@
       padding-left: 4px;
       padding-right: 4px;
     }
+  }
+
+  statusbar {
+    background-color: $surface;
+    color: $text-secondary;
+
+    &:backdrop { background-color: $surface; color: $text-secondary-disabled; }
   }
 
   // .nemo-places-sidebar { }

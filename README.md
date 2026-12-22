@@ -4,27 +4,36 @@
 
 - **直角标题栏**：取消窗口/标题栏圆角（`$window-radius` / `$corner-radius` 归零），Metacity 窗口边框圆角归零，标题按钮改为方形；如需圆角仍可使用 `--tweaks round`。
 - **标题栏染色**：标题栏（GTK3/GTK4 CSD 与 Cinnamon/Muffin SSD 窗口）统一使用可选 Windows 强调色，文字颜色按亮度自动适配黑白。
+- **Nemo 白色功能栏**：仅标题栏染色，菜单栏、路径栏/工具栏与状态栏保持白色，文字自动使用深色，对照清晰。
 - **独立主题名**：默认安装名 `Win10`（`Win10`、`Win10-Light`、`Win10-Dark` 及 `-compact` 变体），不会与本机已安装的 `Win11*` 冲突。
 
-### 选择 Windows 标题栏颜色
+### 选择 Windows 标题栏颜色（推荐：直接在系统主题框中选）
 
-提供与 Windows 设置一致的 7×5 共 35 种强调色：
+已按 Windows 设置中的 7×5 共 35 种强调色生成 **35 个独立主题文件夹**，命名为 `Win10-01-金黄` … `Win10-35-棕灰`，直接打开 **系统设置 → 主题 → 应用程序** 即可点选，无需运行任何脚本或重启：
 
 ```sh
-# 图形化选色器（推荐）
+# 重新生成/更新这 35 个颜色主题（基础主题需先安装 ./install.sh -n Win10）
+python3 generate-color-themes.py --clean
+```
+
+各颜色主题共享基础主题的资源文件（硬链接），仅 CSS / gtkrc 不同，几乎不额外占用磁盘。
+
+> Cinnamon 请先把「窗口边框（WM 主题）」设为任意一个 `Win10*`（如 `Win10-15-经典蓝`），之后在「应用程序」中切换任意颜色主题，SSD 窗口标题栏也会自动跟随变色（Muffin 通过 `gtk:custom(wm_bg)` 读取当前 GTK 主题的颜色）。
+
+### 其他选色方式
+
+```sh
+# 图形化选色器（含 35 色板与自定义颜色）
 ./set-titlebar-color.sh --gui
 
 # 命令行选色：序号 1-35 / #RRGGBB / 中文名 / 英文关键字
 ./set-titlebar-color.sh --list
-./set-titlebar-color.sh 蓝          # 或 14 / #0078D7 / blue
+./set-titlebar-color.sh 蓝          # 或 15 / #0078D7 / blue
 ./set-titlebar-color.sh "#E81123"
 ./set-titlebar-color.sh default     # 恢复原版未染色标题栏
 ```
 
-选色后会重新编译 CSS、更新 `~/.themes/Win10*` 下的主题，并自动重载 GTK 与 Cinnamon 窗口管理器；无需重启会话。
-编译依赖 `sassc` 或 Python `libsass`（本环境已安装 `libsass`）。
-
-> Cinnamon 用户请把「窗口边框」主题也设为对应的 `Win10*`，以获得 SSD 窗口的染色标题栏。
+这会重新编译 CSS、更新 `~/.themes/Win10*` 基础主题并自动重载 GTK 与 Cinnamon 窗口管理器。编译依赖 `sassc` 或 Python `libsass`（本环境已安装 `libsass`）。
 
 ### Donate
 
