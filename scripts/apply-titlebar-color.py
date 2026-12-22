@@ -104,7 +104,7 @@ def apply_color(hexval, refresh=True, install=True):
     hexval = normalize_hex(hexval) if hexval else None
     set_tweaks_color(hexval)
 
-    # Compile all GTK3 / GTK4 / Cinnamon variants into the repository (so ./scripts/install.sh stays in sync)
+    # Compile all GTK3 / GTK4 / Cinnamon variants into the repository (so ./install.sh stays in sync)
     gtk3 = {}
     gtk4 = {}
     cinnamon = {}

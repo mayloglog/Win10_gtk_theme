@@ -17,7 +17,7 @@
 直接打开 **系统设置 → 主题 → 应用程序** 即可点选，无需运行任何脚本或重启：
 
 ```sh
-# 重新生成/更新亮色与暗色共 70 个颜色主题（基础主题需先安装 ./scripts/install.sh -n Win10）
+# 重新生成/更新亮色与暗色共 70 个颜色主题（基础主题需先安装 ./install.sh -n Win10）
 python3 scripts/generate-color-themes.py
 # 可选：--light-only / --dark-only / --only 15 / --clean（归档旧目录后重建）
 ```
@@ -83,10 +83,10 @@ If you like my project, you can buy me a coffee:
 Run the following commands in the terminal:
 
 ```sh
-./scripts/install.sh
+./install.sh
 ```
 
-> Tip: `./scripts/install.sh` allows the following options:
+> Tip: `./install.sh` allows the following options:
 
 ```
 -d, --dest DIR          Specify destination directory (Default: /usr/share/themes)
@@ -118,7 +118,7 @@ Run the following commands in the terminal:
 -h, --help              Show help
 ```
 
-> For more information, run: `./scripts/install.sh --help`
+> For more information, run: `./install.sh --help`
 
 
 ### Flatpak Installation

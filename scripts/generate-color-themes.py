@@ -123,7 +123,7 @@ def write_index_theme(path, name, dark=False):
 def generate(base, only=None, light=True, dark=True):
     for template, _prefix, _targets in COLOR_SETS:
         if not os.path.isdir(os.path.join(base, template)):
-            raise RuntimeError("请先安装基础主题: ./scripts/install.sh -n %s" % THEME_NAME)
+            raise RuntimeError("请先安装基础主题: ./install.sh -n %s" % THEME_NAME)
 
     created = []
     for idx, (hexval, cn, _en) in enumerate(WINDOWS_COLORS, 1):
