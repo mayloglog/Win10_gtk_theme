@@ -72,7 +72,7 @@ Description: Win10-style GTK3/GTK4/Cinnamon theme with 35 Windows accent colors
  Square Win10 titlebars with selectable Windows accent color, based on
  Win11-gtk-theme. Includes 6 base variants and 70 light/dark color themes
  (35 Windows colors each), usable with Cinnamon, GTK3/GTK4 and Muffin.
- HomePage: https://github.com/mayloglog/Win11-gtk-theme
+ HomePage: https://github.com/mayloglog/Win10_gtk_theme
 EOF
 
 cp "$REPO_DIR/COPYING" "$STAGE/DEBIAN/copyright"
