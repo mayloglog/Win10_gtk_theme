@@ -7,7 +7,7 @@
 }
 
 .background.csd {
-  border-radius: 10px;
+  border-radius: 0px;
 }
 
 .background.maximized, .background.tiled, .background.fullscreen, .background.solid-csd {
@@ -67,7 +67,7 @@ textview border {
 }
 
 iconview:hover, iconview:selected {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 rubberband, .content-view rubberband, .content-view treeview.view > rubberband, .content-view .rubberband, treeview.view > rubberband, gridview > rubberband, flowbox > rubberband {
@@ -77,7 +77,7 @@ rubberband, .content-view rubberband, .content-view treeview.view > rubberband, 
 
 flowbox > flowboxchild {
   padding: 4px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 .content-view .tile:selected {
@@ -120,7 +120,7 @@ headerbar label:disabled, tab label:disabled, button label:disabled {
 }
 
 label.osd {
-  border-radius: 4px;
+  border-radius: 0px;
   background-color: rgba(66, 66, 66, 0.9);
   color: white;
 }
@@ -151,7 +151,7 @@ popover.background.magnifier > contents, .osd {
   color: white;
   background-color: #2B2B2B;
   background-clip: padding-box;
-  border-radius: 4px;
+  border-radius: 0px;
   border: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 5px rgba(0, 0, 0, 0.16), 0 1px 6px rgba(0, 0, 0, 0.1);
 }
@@ -241,7 +241,7 @@ headerbar popover entry, spinbutton.vertical, spinbutton:not(.vertical), entry {
   min-height: 28px;
   padding: 0 8px;
   border-spacing: 4px;
-  border-radius: 4px;
+  border-radius: 0px;
   caret-color: currentColor;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-clip: padding-box;
@@ -379,7 +379,7 @@ treeview entry.flat, treeview entry.flat:focus, treeview entry, treeview entry:f
 
 .entry-tag {
   margin: 2px;
-  border-radius: 4px;
+  border-radius: 0px;
   box-shadow: none;
   background-color: rgba(255, 255, 255, 0.12);
   color: white;
@@ -444,7 +444,7 @@ toast button:checked:disabled, menubutton.osd > button:checked:disabled, infobar
 }
 
 window.messagedialog .response-area > button, window.dialog.message.csd .dialog-action-area > button, headerbar popover button:not(.suggested-action):not(.destructive-action), button {
-  border-radius: 4px;
+  border-radius: 0px;
   font-weight: 500;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-clip: padding-box;
@@ -642,7 +642,7 @@ button.image-button {
 button.text-button.image-button {
   min-width: 24px;
   padding: 2px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 button.text-button.image-button label:first-child {
@@ -686,11 +686,11 @@ button.text-button.image-button image:not(:only-child) {
 }
 
 .linked:not(.vertical) > button.flat:not(:only-child), .linked.vertical > button.flat:not(:only-child) {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 .linked:not(.vertical) > button.flat:not(:only-child).image-button:not(.text-button), .linked.vertical > button.flat:not(:only-child).image-button:not(.text-button) {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 .linked:not(.vertical) > button.flat:focus, .linked.vertical > button.flat:focus {
@@ -876,7 +876,7 @@ menubutton.circular > button label, filechooser #pathbarbox > stack > box > butt
 stackswitcher {
   min-height: 0;
   padding: 0 2px;
-  border-radius: 4px;
+  border-radius: 0px;
   background-color: alpha(currentColor, 0.05);
 }
 
@@ -949,18 +949,18 @@ stackswitcher > button.needs-attention > image:dir(rtl) {
 }
 
 .linked:not(.vertical) > entry:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
 }
 
 .linked:not(.vertical) > entry:last-child {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
   border-right-width: 1px;
 }
 
 .linked:not(.vertical) > entry:only-child {
-  border-radius: 4px;
+  border-radius: 0px;
   border-right-width: 1px;
 }
 
@@ -971,19 +971,19 @@ headerbar popover .linked:not(.vertical) > button:not(.suggested-action):not(.de
 }
 
 headerbar popover .linked:not(.vertical) > button:first-child:not(.suggested-action):not(.destructive-action), .linked:not(.vertical) > button:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
   border-left-width: 1px;
 }
 
 headerbar popover .linked:not(.vertical) > button:last-child:not(.suggested-action):not(.destructive-action), .linked:not(.vertical) > button:last-child {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
   border-right-width: 1px;
 }
 
 headerbar popover .linked:not(.vertical) > button:only-child:not(.suggested-action):not(.destructive-action), .linked:not(.vertical) > button:only-child {
-  border-radius: 4px;
+  border-radius: 0px;
   border-left-width: 1px;
   border-right-width: 1px;
 }
@@ -995,19 +995,19 @@ headerbar popover .linked:not(.vertical) > button:only-child:not(.suggested-acti
 }
 
 .linked.vertical > button:first-child {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
   border-top-width: 1px;
 }
 
 .linked.vertical > button:last-child {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
   border-bottom-width: 1px;
 }
 
 .linked.vertical > button:only-child {
-  border-radius: 4px;
+  border-radius: 0px;
   border-top-width: 1px;
   border-bottom-width: 1px;
 }
@@ -1588,7 +1588,7 @@ combobox.linked button:nth-child(2):dir(rtl) {
 
 dropdown > .linked:not(.vertical) > entry:not(:only-child),
 combobox > .linked:not(.vertical) > entry:not(:only-child) {
-  border-radius: 4px;
+  border-radius: 0px;
   border-right-width: 1px;
 }
 
@@ -1610,7 +1610,7 @@ combobox > .linked:not(.vertical) > button:not(:only-child) {
   min-width: 16px;
   margin: 4px;
   padding: 2px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 .linked:not(.vertical) > combobox > box > button.combo {
@@ -1640,19 +1640,19 @@ combobox > .linked:not(.vertical) > button:not(:only-child) {
 }
 
 .linked:not(.vertical) > combobox:first-child > box > button.combo {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
   border-left-width: 1px;
 }
 
 .linked:not(.vertical) > combobox:last-child > box > button.combo {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
   border-right-width: 1px;
 }
 
 .linked:not(.vertical) > combobox:only-child > box > button.combo {
-  border-radius: 4px;
+  border-radius: 0px;
   border-left-width: 1px;
   border-right-width: 1px;
 }
@@ -1664,19 +1664,19 @@ combobox > .linked:not(.vertical) > button:not(:only-child) {
 }
 
 .linked.vertical > combobox:first-child > box > button.combo {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
   border-top-width: 1px;
 }
 
 .linked.vertical > combobox:last-child > box > button.combo {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
   border-bottom-width: 1px;
 }
 
 .linked.vertical > combobox:only-child > box > button.combo {
-  border-radius: 4px;
+  border-radius: 0px;
   border-top-width: 1px;
   border-bottom-width: 1px;
 }
@@ -1699,7 +1699,7 @@ toolbar {
 toolbar.osd {
   transition: box-shadow 75ms cubic-bezier(0, 0, 0.2, 1);
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 0px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 3px 4px rgba(0, 0, 0, 0.14), 0 1px 6px rgba(0, 0, 0, 0.12), inset 0 1px rgba(255, 255, 255, 0.1);
   background-color: #3C3C3C;
   border: none;
@@ -1761,11 +1761,11 @@ searchbar > revealer > box entry {
  ***************/
 headerbar button:not(.suggested-action):not(.destructive-action) {
   color: rgba(255, 255, 255, 0.7);
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 headerbar .linked:not(.vertical) > button:not(.suggested-action):not(.destructive-action) {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 headerbar button:focus:not(.suggested-action):not(.destructive-action), headerbar button:hover:not(.suggested-action):not(.destructive-action), headerbar button:active:not(.suggested-action):not(.destructive-action), headerbar button:checked:not(.suggested-action):not(.destructive-action) {
@@ -1835,16 +1835,15 @@ headerbar entry image:disabled {
 }
 
 headerbar windowcontrols > button:not(.suggested-action):not(.destructive-action) {
-  min-height: 22px;
-  min-width: 22px;
-  padding: 3px 0;
-  margin-left: 2px;
-  margin-right: 2px;
-  border-radius: 4px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
 }
 
 headerbar windowcontrols > button:not(.suggested-action):not(.destructive-action) > image {
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 headerbar {
@@ -1854,7 +1853,7 @@ headerbar {
   min-height: 36px;
   margin: 0;
   padding: 0;
-  background-color: rgba(40, 40, 40, 0.98);
+  background-color: #0078D7;
 }
 
 headerbar:disabled {
@@ -1862,7 +1861,7 @@ headerbar:disabled {
 }
 
 headerbar:backdrop {
-  background-color: #323232;
+  background-color: #558bb5;
   color: rgba(255, 255, 255, 0.7);
 }
 
@@ -2030,15 +2029,17 @@ headerbar .selection-mode {
 }
 
 headerbar windowcontrols {
-  border-spacing: 4px;
+  border-spacing: 0;
 }
 
 headerbar windowcontrols:not(.empty).start:dir(ltr), headerbar windowcontrols:not(.empty).end:dir(rtl) {
   margin-right: 4px;
+  margin-left: -4px;
 }
 
 headerbar windowcontrols:not(.empty).start:dir(rtl), headerbar windowcontrols:not(.empty).end:dir(ltr) {
   margin-left: 4px;
+  margin-right: -4px;
 }
 
 headerbar windowcontrols > button:not(.suggested-action):not(.destructive-action), headerbar windowcontrols > button:not(.suggested-action):not(.destructive-action):hover, headerbar windowcontrols > button:not(.suggested-action):not(.destructive-action):active {
@@ -2073,14 +2074,14 @@ headerbar windowcontrols > button:not(.suggested-action):not(.destructive-action
 }
 
 headerbar.default-decoration {
-  background-color: #282828;
+  background-color: #0078D7;
   min-height: 28px;
   padding: 0;
   box-shadow: none;
 }
 
 headerbar.default-decoration:backdrop {
-  background-color: #323232;
+  background-color: #558bb5;
 }
 
 headerbar.default-decoration > windowhandle > box {
@@ -2095,9 +2096,9 @@ headerbar.default-decoration > windowhandle > box {
 headerbar.default-decoration windowcontrols > button:not(.suggested-action):not(.destructive-action),
 headerbar.default-decoration windowcontrols > menubutton {
   padding: 0;
-  min-height: 20px;
-  min-width: 20px;
-  margin: 0 3px;
+  min-height: 28px;
+  min-width: 28px;
+  margin: 0;
 }
 
 .solid-csd headerbar:dir(rtl), .solid-csd headerbar:dir(ltr) {
@@ -2106,11 +2107,11 @@ headerbar.default-decoration windowcontrols > menubutton {
 }
 
 window.devel headerbar.titlebar {
-  background: #282828 cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, linear-gradient(to right, transparent 65%, rgba(75, 200, 255, 0.1)), linear-gradient(to top, #303030 3px, #353535);
+  background: #0078D7 cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, linear-gradient(to right, transparent 65%, rgba(75, 200, 255, 0.1)), linear-gradient(to top, #0081e6 3px, #0086f1);
 }
 
 window.devel headerbar.titlebar:backdrop {
-  background: #282828 cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, image(#282828);
+  background: #0078D7 cross-fade(10% -gtk-icontheme("system-run-symbolic"), image(transparent)) 90% 0/256px 256px no-repeat, image(#0078D7);
   /* background-color would flash */
 }
 
@@ -2122,7 +2123,7 @@ pathbar > button {
   padding-left: 8px;
   padding-right: 8px;
   border-image: radial-gradient(circle closest-corner at center calc(100% - 1px), #4bc8ff 0%, transparent 0%) 0 0 0/0 0 0px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 
@@ -2161,7 +2162,7 @@ pathbar > button.slider-button {
   background-color: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.7);
   border: none;
-  border-radius: 4px;
+  border-radius: 0px;
   padding: 2px;
 }
 
@@ -2176,7 +2177,7 @@ headerbar .pathbar {
   margin-top: 0;
   margin-bottom: 0;
   min-height: 20px;
-  border-radius: 2px;
+  border-radius: -2px;
   border: none;
   box-shadow: none;
 }
@@ -2433,12 +2434,12 @@ treeexpander {
  *********/
 menubar {
   padding: 0;
-  background-color: #282828;
+  background-color: #0078D7;
   color: white;
 }
 
 menubar:backdrop {
-  background-color: #323232;
+  background-color: #558bb5;
   color: rgba(255, 255, 255, 0.7);
 }
 
@@ -2547,7 +2548,7 @@ popover.background > contents {
   padding: 4px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 5px rgba(0, 0, 0, 0.16), 0 1px 6px rgba(0, 0, 0, 0.1);
   background-color: rgba(60, 60, 60, 0.98);
-  border-radius: 6px;
+  border-radius: 0px;
   color: white;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-clip: border-box;
@@ -2590,7 +2591,7 @@ popover.background toolbar {
 }
 
 popover.background list > row {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background listview {
@@ -2601,7 +2602,7 @@ popover.background listview {
 popover.background listview > row {
   padding: 4px 8px;
   margin: 0;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background listview > row:selected {
@@ -2610,26 +2611,26 @@ popover.background listview > row:selected {
 }
 
 popover.background .linked > button:not(.radio) {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background .linked > button:not(.radio):first-child {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background .linked > button:not(.radio):last-child {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background .linked > button:not(.radio):only-child {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background.menu button,
 popover.background button.model {
   min-height: 32px;
   padding: 0 8px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background.menu button:focus,
@@ -2645,7 +2646,7 @@ popover.background modelbutton {
   padding: 2px 6px;
   font: initial;
   text-shadow: none;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.background modelbutton:hover {
@@ -2733,16 +2734,16 @@ frame > paned > notebook > header, notebook.frame > header {
 
 notebook, notebook.frame {
   background-color: #2B2B2B;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 notebook.frame frame > border {
   border: none;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 notebook.frame frame > list row.activatable {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 notebook:focus tab:checked {
@@ -2758,7 +2759,7 @@ notebook > header {
 
 notebook > header.top {
   border-bottom-style: solid;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0px 0px 0 0;
 }
 
 notebook > header.top > tabs {
@@ -2767,13 +2768,13 @@ notebook > header.top > tabs {
 }
 
 notebook > header.top > tabs > tab {
-  border-radius: 4px 4px 0 0;
+  border-radius: 0px 0px 0 0;
   border-bottom: none;
 }
 
 notebook > header.bottom {
   border-top-style: solid;
-  border-radius: 0 0 4px 4px;
+  border-radius: 0 0 0px 0px;
 }
 
 notebook > header.bottom > tabs {
@@ -2782,13 +2783,13 @@ notebook > header.bottom > tabs {
 }
 
 notebook > header.bottom > tabs > tab {
-  border-radius: 0 0 4px 4px;
+  border-radius: 0 0 0px 0px;
   border-top: none;
 }
 
 notebook > header.left {
   border-right-style: solid;
-  border-radius: 4px 0 0 4px;
+  border-radius: 0px 0 0 0px;
 }
 
 notebook > header.left > tabs {
@@ -2797,13 +2798,13 @@ notebook > header.left > tabs {
 }
 
 notebook > header.left > tabs > tab {
-  border-radius: 4px 0 0 4px;
+  border-radius: 0px 0 0 0px;
   border-right: none;
 }
 
 notebook > header.right {
   border-left-style: solid;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 0px 0px 0;
 }
 
 notebook > header.right > tabs {
@@ -2812,7 +2813,7 @@ notebook > header.right > tabs {
 }
 
 notebook > header.right > tabs > tab {
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 0px 0px 0;
   border-left: none;
 }
 
@@ -2932,7 +2933,7 @@ notebook > header.left tabs tab.reorderable-page, notebook > header.right tabs t
 
 notebook > stack:not(:only-child) {
   background-color: transparent;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 tabbar .box {
@@ -3398,7 +3399,7 @@ popover.menu check {
   min-height: 16px;
   min-width: 16px;
   -gtk-icon-size: 16px;
-  border-radius: 4px;
+  border-radius: 0px;
   -gtk-icon-source: -gtk-recolor(url("assets/scalable/small-checkbox-unchecked-symbolic.svg"));
 }
 
@@ -3731,12 +3732,12 @@ progressbar.vertical > trough, progressbar.vertical > trough > progress {
 }
 
 progressbar > trough {
-  border-radius: 4px;
+  border-radius: 0px;
   background-color: rgba(255, 255, 255, 0.12);
 }
 
 progressbar > trough > progress {
-  border-radius: 4px;
+  border-radius: 0px;
   background-color: #4bc8ff;
 }
 
@@ -3796,7 +3797,7 @@ levelbar.vertical.discrete trough > block:not(:last-child) {
 }
 
 levelbar > trough {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 levelbar block.low {
@@ -3855,7 +3856,7 @@ frame > list,
 
 frame.view,
 .frame.view {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 frame.flat,
@@ -3864,7 +3865,7 @@ frame.flat,
 }
 
 frame {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 frame > label {
@@ -4148,7 +4149,7 @@ expander:disabled {
 }
 
 expander-widget > box > title {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 expander-widget > box > title:hover > expander {
@@ -4171,7 +4172,7 @@ expander-widget:not(decoration):not(window):drop(active) {
 calendar {
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
+  border-radius: 0px;
   color: white;
 }
 
@@ -4180,7 +4181,7 @@ calendar:disabled {
 }
 
 calendar:selected {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 calendar > header {
@@ -4242,8 +4243,8 @@ window.dialog.message .titlebar:backdrop {
 }
 
 window.dialog.message.csd.background {
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
 }
 
 window.dialog.message.csd .dialog-action-area {
@@ -4254,7 +4255,7 @@ window.dialog.message.csd .dialog-action-area {
 }
 
 window.dialog.message.csd .dialog-action-area > button, window.dialog.message.csd .dialog-action-area > button:first-child, window.dialog.message.csd .dialog-action-area > button:last-child {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 window.dialog.message.csd .dialog-action-area > button.suggested-action:not(:disabled) {
@@ -4280,7 +4281,7 @@ window.messagedialog .response-area > separator {
 }
 
 window.messagedialog .response-area > button, window.messagedialog .response-area > button:first-child, window.messagedialog .response-area > button:last-child {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 window.messagedialog .response-area > button:not(:last-child) {
@@ -4297,7 +4298,7 @@ window.messagedialog .response-area > button.destructive-action:not(:disabled) {
 
 .csd filechooser {
   background-color: #2B2B2B;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 0px 0px;
 }
 
 filechooser .dialog-action-box {
@@ -4319,7 +4320,7 @@ filechooserbutton:drop(active) {
 }
 
 window.aboutdialog stack scrolledwindow.frame, window.aboutdialog stack scrolledwindow.frame > .view, window.aboutdialog stack scrolledwindow.frame > .view > text {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 window.aboutdialog .large-icons {
@@ -4367,7 +4368,7 @@ stacksidebar row > label {
 .navigation-sidebar > row {
   min-height: 28px;
   padding: 0 6px;
-  border-radius: 4px;
+  border-radius: 0px;
   margin: 0;
 }
 
@@ -4431,7 +4432,7 @@ placessidebar .navigation-sidebar > row {
   min-height: 28px;
   margin: 0 4px;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: 0px;
   transition: background-image 0, box-shadow 0;
 }
 
@@ -4569,7 +4570,7 @@ paned.vertical > separator.wide {
  ************/
 video {
   background: black;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 video image.osd {
@@ -4653,7 +4654,7 @@ tooltip.background {
   background-color: rgba(66, 66, 66, 0.9);
   color: white;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 3px 4px rgba(0, 0, 0, 0.14), 0 1px 6px rgba(0, 0, 0, 0.12);
-  border-radius: 10px;
+  border-radius: 0px;
   margin: 2px 6px 8px 6px;
 }
 
@@ -4665,43 +4666,43 @@ tooltip > box {
  * Color Chooser *
  *****************/
 colorswatch.top {
-  border-top-left-radius: 7px;
-  border-top-right-radius: 7px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
 }
 
 colorswatch.top overlay {
-  border-top-left-radius: 7px;
-  border-top-right-radius: 7px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
 }
 
 colorswatch.bottom {
-  border-bottom-left-radius: 7px;
-  border-bottom-right-radius: 7px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
 }
 
 colorswatch.bottom overlay {
-  border-bottom-left-radius: 7px;
-  border-bottom-right-radius: 7px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
 }
 
 colorswatch.left, colorswatch:first-child:not(.top) {
-  border-top-left-radius: 7px;
-  border-bottom-left-radius: 7px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
 }
 
 colorswatch.left overlay, colorswatch:first-child:not(.top) overlay {
-  border-top-left-radius: 7px;
-  border-bottom-left-radius: 7px;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
 }
 
 colorswatch.right, colorswatch:last-child:not(.bottom) {
-  border-top-right-radius: 7px;
-  border-bottom-right-radius: 7px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
 }
 
 colorswatch.right overlay, colorswatch:last-child:not(.bottom) overlay {
-  border-top-right-radius: 7px;
-  border-bottom-right-radius: 7px;
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
 }
 
 colorswatch.dark {
@@ -4713,12 +4714,12 @@ colorswatch.light {
 }
 
 colorswatch#add-color-button {
-  border-radius: 7px 7px 0 0;
+  border-radius: 0px 0px 0 0;
   color: white;
 }
 
 colorswatch#add-color-button:only-child {
-  border-radius: 7px;
+  border-radius: 0px;
 }
 
 colorswatch#add-color-button overlay {
@@ -4734,16 +4735,16 @@ colorswatch:disabled overlay {
 }
 
 colorswatch#editor-color-sample {
-  border-radius: 7px;
+  border-radius: 0px;
 }
 
 colorswatch#editor-color-sample overlay {
-  border-radius: 7px;
+  border-radius: 0px;
 }
 
 colorchooser .popover.osd {
   transition: box-shadow 75ms cubic-bezier(0, 0, 0.2, 1);
-  border-radius: 4px;
+  border-radius: 0px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 3px 4px rgba(0, 0, 0, 0.14), 0 1px 6px rgba(0, 0, 0, 0.12), inset 0 1px rgba(255, 255, 255, 0.1);
   background-color: #3C3C3C;
 }
@@ -4767,7 +4768,7 @@ window {
 }
 
 window.csd {
-  border-radius: 10px;
+  border-radius: 0px;
   margin: 0;
   outline: none;
   transition: none;
@@ -4802,12 +4803,12 @@ window.solid-csd {
   border-radius: 0;
   border: none;
   box-shadow: none;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1);
-  background-color: #282828;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.2);
+  background-color: #0078D7;
 }
 
 window.solid-csd:backdrop {
-  background-color: #323232;
+  background-color: #558bb5;
 }
 
 window.solid-csd.maximized, window.solid-csd.fullscreen {
@@ -4873,7 +4874,7 @@ shortcut > .keycap {
   padding-left: 8px;
   padding-right: 8px;
   border: solid 1px rgba(255, 255, 255, 0.12);
-  border-radius: 5px;
+  border-radius: 1px;
   box-shadow: inset 0 -2px rgba(255, 255, 255, 0.12);
   background-color: #3C3C3C;
   color: white;
@@ -4926,7 +4927,7 @@ popover.emoji-picker > contents {
 button.emoji-section {
   margin: 0;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 button.emoji-section:checked {
@@ -4937,7 +4938,7 @@ popover.emoji-picker emoji {
   font-size: x-large;
   padding: 4px;
   transition: all 75ms cubic-bezier(0, 0, 0.2, 1);
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.emoji-picker emoji:focus, popover.emoji-picker emoji:hover {
@@ -4969,7 +4970,7 @@ statusbar {
 }
 
 .nautilus-window {
-  background-color: rgba(40, 40, 40, 0.65);
+  background-color: #0078D7;
 }
 
 .nautilus-window .sidebar-pane,
@@ -5021,7 +5022,7 @@ statusbar {
 }
 
 .nautilus-window child.activatable {
-  border-radius: 8px;
+  border-radius: 0px;
 }
 
 .floating-bar {
@@ -5029,7 +5030,7 @@ statusbar {
   padding: 0;
   margin: 2px;
   border-style: none;
-  border-radius: 4px;
+  border-radius: 0px;
   background-color: #4bc8ff;
   color: rgba(0, 0, 0, 0.87);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 2px 3px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.12);
@@ -5065,12 +5066,12 @@ statusbar {
 
 #NautilusPathBar {
   background-color: rgba(255, 255, 255, 0.04);
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 #NautilusPathBar #NautilusPathButton {
   margin: 0 2px;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 #NautilusPathBar #NautilusPathButton.current-dir {
@@ -5122,7 +5123,7 @@ navigation-view-page > toolbarview > scrolledwindow > viewport > clamp > box > b
 
 .forecast-card {
   transition: border-radius 100ms ease-out;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 .forecast-card separator {
@@ -5241,13 +5242,13 @@ popover.events {
 }
 
 popover.events box {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
 }
 
 popover.events list {
   background-color: #2B2B2B;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 popover.events scrolledwindow {
@@ -5255,7 +5256,7 @@ popover.events scrolledwindow {
 }
 
 popover.events button {
-  border-radius: 4px;
+  border-radius: 0px;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   border-style: solid none none;
@@ -5272,22 +5273,22 @@ event widget.content {
 }
 
 event.timed, event:not(.slanted):not(.slanted-start):not(.slanted-end) {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 event.timed widget.edge {
-  border-radius: 2px;
+  border-radius: 0px;
   min-width: 5px;
 }
 
 event.slanted-start, event.slanted-end:dir(rtl) {
   padding-left: 12px;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 0px 0px 0;
 }
 
 event.slanted-end, event.slanted-start:dir(rtl) {
   padding-right: 12px;
-  border-radius: 2px 0 0 2px;
+  border-radius: 0px 0 0 0px;
 }
 
 event:not(.timed).color-dark {
@@ -5548,7 +5549,7 @@ monthpopover > box {
 }
 
 .notes-section box > textview {
-  border-radius: 4px;
+  border-radius: 0px;
   padding: 4px;
 }
 
@@ -5582,9 +5583,9 @@ datechooser {
 }
 
 datechooser .current-week {
-  background: alpha(#282828, 0.7);
+  background: alpha(#0078D7, 0.7);
   color: white;
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 menubutton stack > box {
@@ -5657,7 +5658,7 @@ screenshot-carousel button,
 .category-tile.card {
   padding: 14px;
   border: none;
-  border-radius: 4px;
+  border-radius: 0px;
   min-width: 140px;
   font-weight: 900;
   font-size: larger;
@@ -5921,7 +5922,7 @@ star-image {
 
 .upgrade-banner {
   padding: 0px;
-  border-radius: 4px;
+  border-radius: 0px;
   border: none;
 }
 
@@ -6012,7 +6013,7 @@ app-context-bar > box:not(:first-child) > button.flat {
 }
 
 app-context-bar > box:not(:first-child) > button.flat:last-child {
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 0px 0px 0;
 }
 
 app-context-bar > box:first-child > button.flat {
@@ -6020,7 +6021,7 @@ app-context-bar > box:first-child > button.flat {
 }
 
 app-context-bar > box:first-child > button.flat:first-child {
-  border-radius: 4px 0 0 4px;
+  border-radius: 0px 0 0 0px;
 }
 
 app-context-bar > box > button.flat {
@@ -6400,7 +6401,7 @@ menubutton.opaque {
 }
 
 menubutton.suggested-action, menubutton.destructive-action, menubutton.opaque {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 menubutton.suggested-action.circular, menubutton.suggested-action.pill, menubutton.destructive-action.circular, menubutton.destructive-action.pill, menubutton.opaque.circular, menubutton.opaque.pill {
@@ -6444,7 +6445,7 @@ menubutton arrow.right {
 }
 
 splitbutton {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 splitbutton, splitbutton > separator {
@@ -6506,7 +6507,7 @@ splitbutton.flat:focus-within:focus-visible > separator {
 
 splitbutton.flat > button,
 splitbutton.flat > menubutton > button {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 splitbutton.suggested-action {
@@ -6633,7 +6634,7 @@ list.boxed-list, .card {
   color: white;
   border-color: rgba(255, 255, 255, 0.08);
   border-top-color: rgba(255, 255, 255, 0.12);
-  border-radius: 5px;
+  border-radius: 1px;
   box-shadow: none;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-clip: padding-box;
@@ -6713,7 +6714,7 @@ viewswitcher {
 
 viewswitcher.wide {
   border-spacing: 0;
-  border-radius: 4px;
+  border-radius: 0px;
   background-color: rgba(255, 255, 255, 0.04);
 }
 
@@ -6959,8 +6960,8 @@ list.boxed-list > row.expander {
 list.content > row:first-child, list.content > row:first-child.expander row.header,
 list.boxed-list > row:first-child,
 list.boxed-list > row:first-child.expander row.header {
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
 }
 
 list.content > row:last-child, list.content > row:last-child.expander:not(:checked), list.content > row:last-child.expander:not(:checked) row.header, list.content > row:last-child.expander:checked list.nested, list.content > row:last-child.expander:checked list.nested > row:last-child,
@@ -6969,8 +6970,8 @@ list.boxed-list > row:last-child.expander:not(:checked),
 list.boxed-list > row:last-child.expander:not(:checked) row.header,
 list.boxed-list > row:last-child.expander:checked list.nested,
 list.boxed-list > row:last-child.expander:checked list.nested > row:last-child {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
   border-bottom-width: 0;
 }
 
@@ -7493,13 +7494,13 @@ toolbarview > .bottom-bar .collapse-spacing viewswitcherbar actionbar > revealer
 
 toolbarview > .top-bar.raised,
 toolbarview > .bottom-bar.raised {
-  background-color: #282828;
+  background-color: #0078D7;
   color: white;
 }
 
 toolbarview > .top-bar.raised:backdrop,
 toolbarview > .bottom-bar.raised:backdrop {
-  background-color: #323232;
+  background-color: #558bb5;
 }
 
 toolbarview > .top-bar:backdrop > windowhandle,
@@ -7549,7 +7550,7 @@ preferencesgroup > box button.background-preview-button.toggle {
 }
 
 preferencesgroup > box button.background-preview-button.toggle, preferencesgroup > box button.background-preview-button.toggle > background-preview {
-  border-radius: 4px;
+  border-radius: 0px;
 }
 
 preferencesgroup > box button.background-preview-button.toggle:hover {
@@ -7656,7 +7657,7 @@ tabbar tab,
 dnd tab {
   min-height: 28px;
   padding: 2px 4px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0px 0px 0 0;
   margin-top: 2px;
   margin-bottom: -1px;
 }
@@ -7667,7 +7668,7 @@ dnd tab button.image-button {
   margin: 0;
   min-width: 16px;
   min-height: 16px;
-  border-radius: 4px;
+  border-radius: 0px;
   border: none;
 }
 
@@ -7816,7 +7817,7 @@ floating-sheet > dimming {
 }
 
 floating-sheet > sheet.background {
-  border-radius: 10px;
+  border-radius: 0px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 16px 18px rgba(0, 0, 0, 0.15), 0 11px 23px rgba(0, 0, 0, 0.13), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 0 36px transparent;
 }
 
@@ -7887,10 +7888,10 @@ these colors are exported for the window manager and shouldn't be used in applic
 read if you used those and something break with a version upgrade you're on your own... */
 @define-color wm_title white;
 @define-color wm_unfocused_title rgba(255, 255, 255, 0.7);
-@define-color wm_highlight rgba(255, 255, 255, 0.1);
-@define-color wm_bg #282828;
-@define-color wm_unfocused_bg #323232;
-@define-color wm_unfocused_bg #323232;
+@define-color wm_highlight rgba(255, 255, 255, 0.2);
+@define-color wm_bg #0078D7;
+@define-color wm_unfocused_bg #558bb5;
+@define-color wm_unfocused_bg #558bb5;
 @define-color wm_button_close_hover_bg #E57373;
 @define-color wm_button_close_active_bg #E53935;
 /*

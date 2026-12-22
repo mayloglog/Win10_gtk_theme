@@ -20,10 +20,11 @@ $menuitem-size: 28px;
 // Radius
 //
 
-$window-radius: if($window == 'round', 16px, 10px);
-$corner-radius: if($window == 'round', 10px, 4px);
-$menu-radius: $corner-radius + 3px;
-$popover-radius: if($window == 'round', $corner-radius + $space-size, 6px);
+// Win10 style: sharp square corners by default (set --tweaks round for rounded)
+$window-radius: if($window == 'round', 16px, 0px);
+$corner-radius: if($window == 'round', 10px, 0px);
+$menu-radius: if($window == 'round', $corner-radius + 3px, 0px);
+$popover-radius: if($window == 'round', $corner-radius + $space-size, 0px);
 $circular-radius: 9999px;
 
 //

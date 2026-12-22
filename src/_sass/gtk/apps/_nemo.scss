@@ -8,10 +8,18 @@
 // https://github.com/linuxmint/nemo/blob/master/gresources/nemo-style-application.css
 
 .nemo-window.background {
-  background-color: rgba($titlebar, 0.65);
-  
-  headerbar {
+  @if $titlebar-color {
+    background-color: $titlebar;
+  } @else {
     background-color: rgba($titlebar, 0.65);
+  }
+
+  headerbar {
+    @if $titlebar-color {
+      background-color: $titlebar;
+    } @else {
+      background-color: rgba($titlebar, 0.65);
+    }
   }
 
   menubar {

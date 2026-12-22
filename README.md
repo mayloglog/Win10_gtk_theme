@@ -1,6 +1,30 @@
-# Win11 theme
+# Win10 theme (基于 Win11-gtk-theme 微调)
 
-Win11 is a Fluent design theme for GNOME/GTK based desktop environments
+在 [Win11-gtk-theme](https://github.com/mayloglog/Win11-gtk-theme) 基础上改为 Windows 10 风格：
+
+- **直角标题栏**：取消窗口/标题栏圆角（`$window-radius` / `$corner-radius` 归零），Metacity 窗口边框圆角归零，标题按钮改为方形；如需圆角仍可使用 `--tweaks round`。
+- **标题栏染色**：标题栏（GTK3/GTK4 CSD 与 Cinnamon/Muffin SSD 窗口）统一使用可选 Windows 强调色，文字颜色按亮度自动适配黑白。
+- **独立主题名**：默认安装名 `Win10`（`Win10`、`Win10-Light`、`Win10-Dark` 及 `-compact` 变体），不会与本机已安装的 `Win11*` 冲突。
+
+### 选择 Windows 标题栏颜色
+
+提供与 Windows 设置一致的 7×5 共 35 种强调色：
+
+```sh
+# 图形化选色器（推荐）
+./set-titlebar-color.sh --gui
+
+# 命令行选色：序号 1-35 / #RRGGBB / 中文名 / 英文关键字
+./set-titlebar-color.sh --list
+./set-titlebar-color.sh 蓝          # 或 14 / #0078D7 / blue
+./set-titlebar-color.sh "#E81123"
+./set-titlebar-color.sh default     # 恢复原版未染色标题栏
+```
+
+选色后会重新编译 CSS、更新 `~/.themes/Win10*` 下的主题，并自动重载 GTK 与 Cinnamon 窗口管理器；无需重启会话。
+编译依赖 `sassc` 或 Python `libsass`（本环境已安装 `libsass`）。
+
+> Cinnamon 用户请把「窗口边框」主题也设为对应的 `Win10*`，以获得 SSD 窗口的染色标题栏。
 
 ### Donate
 

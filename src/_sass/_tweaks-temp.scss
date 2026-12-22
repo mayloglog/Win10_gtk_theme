@@ -6,7 +6,7 @@ $panel_style: 'compact';
 $opacity: 'default';
 
 // Windows type
-$window: 'round';
+$window: 'default';
 
 // Theme color
 $theme: 'default';
@@ -18,4 +18,7 @@ $blur: 'false';
 $outline: 'true';
 
 // Windows button style
-$titlebutton: 'circular';
+$titlebutton: 'square';
+
+// Win10 colored titlebar: set to a Windows accent hex (e.g. #0078D7) or null to disable
+$titlebar-color: #0078D7;

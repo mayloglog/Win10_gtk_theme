@@ -30,7 +30,7 @@ fi
 
 SASSC_OPT="-M -t expanded"
 
-THEME_NAME=Win11
+THEME_NAME=Win10
 THEME_VARIANTS=('' '-purple' '-pink' '-red' '-orange' '-yellow' '-green' '-teal' '-grey')
 COLOR_VARIANTS=('' '-Light' '-Dark')
 SIZE_VARIANTS=('' '-compact')

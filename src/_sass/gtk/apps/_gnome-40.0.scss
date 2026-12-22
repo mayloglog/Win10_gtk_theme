@@ -3,7 +3,11 @@
 // Nautilus
 //
 .nautilus-window {
-  background-color: rgba($titlebar, 0.65);
+  @if $titlebar-color {
+    background-color: $titlebar;
+  } @else {
+    background-color: rgba($titlebar, 0.65);
+  }
   
   .sidebar-pane,
   .content-pane {

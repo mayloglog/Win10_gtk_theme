@@ -16,7 +16,7 @@
     &.unified { // >= 40.0
       background: none;
 
-      @if $opacity == 'solid' or $blur == 'true' {
+      @if $opacity == 'solid' or $blur == 'true' or $titlebar-color {
         headerbar.titlebar {
           background-color: $titlebar;
         }
