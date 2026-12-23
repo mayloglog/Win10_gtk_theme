@@ -16,27 +16,34 @@ sudo ./install.sh
 
 Running as root installs all 76 themes at once — 6 base variants plus 70 accent color schemes (35 colors × light/dark) — into `/usr/share/themes`. They are shared system-wide, so any newly created user can pick them right away in System Settings → Themes. Requires `python3` plus `sassc` or `python3-sass` to compile the accent CSS (on Ubuntu/Debian: `sudo apt install sassc python3-sass`).
 
-### Option 2: deb package (Debian / Ubuntu)
-
-Install the prebuilt `.deb` package, which also places the themes under `/usr/share/themes`:
-
-```sh
-sudo dpkg -i win10-gtk-theme_1.0_all.deb
-```
-
-To build the deb package yourself from source:
-
-```sh
-./scripts/build-deb.sh 1.0
-```
-
-### Option 3: Install for the current user only (no root required)
+### Option 2: Install for the current user only (no root required)
 
 ```sh
 ./install.sh
 ```
 
 When run as a regular user, all 76 themes are installed into `~/.themes`.
+
+### Option 3: Build install packages
+
+Prebuilt packages for all three platforms (deb / RPM / Arch) are available on the [Releases](https://github.com/mayloglog/Win10_gtk_theme/releases) page. Download the one for your distribution and install it — all of them place the themes under `/usr/share/themes`:
+
+```sh
+# Debian / Ubuntu
+sudo dpkg -i win10-gtk-theme_1.0_all.deb
+# RPM-based (Fedora / RHEL / openSUSE)
+sudo rpm -i win10-gtk-theme-1.0-1.noarch.rpm
+# Arch-based
+sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
+```
+
+To generate the packages yourself from source, run from the repository root:
+
+```sh
+./scripts/build-deb.sh 1.0   # build the deb package into dist/
+./scripts/build-rpm.sh       # build the RPM package into dist/ (auto-installs missing sassc / zstd / rpmbuild)
+./scripts/build-arch.sh      # build the Arch package into dist/ (auto-installs missing sassc / zstd)
+```
 
 ### Activating the theme
 
@@ -45,6 +52,20 @@ Open **System Settings → Themes**:
 - **Applications**: choose any `Win10-XX-Color` to change the titlebar and overall look by color.
 - **Desktop (Cinnamon theme)**: choose the same `Win10-XX-Color` so the Start Menu selection matches the titlebar accent.
 - **Window Borders (WM theme)**: set to any `Win10*` so every window titlebar follows the accent color.
+
+## Uninstallation
+
+Use the command matching how you installed:
+
+| Installation method | Uninstall command |
+| --- | --- |
+| `sudo ./install.sh` (system-wide) | `sudo ./install.sh -u` |
+| `./install.sh` (current user) | `./install.sh -u` |
+| deb package | `sudo dpkg -r win10-gtk-theme` (or `sudo apt remove win10-gtk-theme`) |
+| RPM package | `sudo rpm -e win10-gtk-theme` (or `sudo dnf remove win10-gtk-theme` / `sudo zypper remove win10-gtk-theme`) |
+| Arch package | `sudo pacman -R win10-gtk-theme` |
+
+If you used custom `install.sh` options (`-d`, `-n`, `-t`, `-c`, `-s`), pass the same options together with `-u` so the matching directories are removed. `install.sh -u` also cleans up the libadwaita links under `~/.config/gtk-4.0`. RPM and Arch packages remove their installed theme files automatically on uninstall.
 
 ## Screenshots
 

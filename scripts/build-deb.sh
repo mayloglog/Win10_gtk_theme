@@ -8,7 +8,7 @@ REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PKG="win10-gtk-theme"
 VERSION="${1:-1.0}"
 ARCH="all"
-OUT_DIR="${OUT:-$REPO_DIR}"
+OUT_DIR="${OUT:-$REPO_DIR/dist}"
 
 usage() {
 cat << EOF
@@ -19,13 +19,13 @@ Usage: $0 [VERSION]
 参数:
   VERSION        包版本号，默认 1.0
 环境变量:
-  OUT            输出目录，默认仓库根目录
+  OUT            输出目录，默认 <仓库>/dist
 
 依赖: dpkg-deb、python3 + libsass（或 sassc）
 示例:
   ./scripts/build-deb.sh 1.0
   OUT=~/Downloads ./scripts/build-deb.sh 1.0
-  sudo dpkg -i win10-gtk-theme_1.0_all.deb
+  sudo dpkg -i dist/win10-gtk-theme_1.0_all.deb
 EOF
 }
 

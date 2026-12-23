@@ -16,27 +16,34 @@ sudo ./install.sh
 
 以管理员权限运行即可一次装好 6 个基础主题 + 35 种强调色 × 亮 / 暗共 70 套配色（合计 76 套）到 `/usr/share/themes`，全系统共享，之后新建的用户也能直接在主题设置里选用。需要 `python3` 以及 `sassc` 或 `python3-sass` 来编译配色 CSS（Ubuntu/Debian 可执行 `sudo apt install sassc python3-sass`）。
 
-### 方式二：deb 包（适用于 Debian / Ubuntu）
-
-直接安装编译好的 `.deb` 包，主题同样安装到 `/usr/share/themes`：
-
-```sh
-sudo dpkg -i win10-gtk-theme_1.0_all.deb
-```
-
-如需从源码自行编译 deb 包：
-
-```sh
-./scripts/build-deb.sh 1.0
-```
-
-### 方式三：仅安装到当前用户（无需管理员权限）
+### 方式二：仅安装到当前用户（无需管理员权限）
 
 ```sh
 ./install.sh
 ```
 
 普通用户运行时会装到 `~/.themes`，同样包含全部 76 套主题。
+
+### 方式三：生成安装包
+
+deb / RPM / Arch 三种平台的预编译安装包已上传至 [Releases](https://github.com/mayloglog/Win10_gtk_theme/releases)，可直接下载对应平台的包安装，主题都会安装到 `/usr/share/themes`：
+
+```sh
+# Debian / Ubuntu
+sudo dpkg -i win10-gtk-theme_1.0_all.deb
+# RPM 系（Fedora / RHEL / openSUSE）
+sudo rpm -i win10-gtk-theme-1.0-1.noarch.rpm
+# Arch 系
+sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
+```
+
+如需从源码自行生成安装包，在项目根目录执行：
+
+```sh
+./scripts/build-deb.sh 1.0   # 生成 deb 包（输出到 dist/）
+./scripts/build-rpm.sh       # 生成 RPM 包（输出到 dist/，缺少 sassc / zstd / rpmbuild 时会自动安装）
+./scripts/build-arch.sh      # 生成 Arch 包（输出到 dist/，缺少 sassc / zstd 时会自动安装）
+```
 
 ### 启用主题
 
@@ -45,6 +52,20 @@ sudo dpkg -i win10-gtk-theme_1.0_all.deb
 - **应用程序**：点选任意 `Win10-XX-颜色` 即可按颜色切换标题栏与整体外观。
 - **桌面（Cinnamon 主题）**：选择同名的 `Win10-XX-颜色`，开始菜单选中色才会与标题栏一致。
 - **窗口边框（WM 主题）**：设为任意 `Win10*`，让所有窗口标题栏都跟随主题色。
+
+## 卸载
+
+按安装方式选择对应命令：
+
+| 安装方式 | 卸载命令 |
+| --- | --- |
+| `sudo ./install.sh`（系统级） | `sudo ./install.sh -u` |
+| `./install.sh`（当前用户） | `./install.sh -u` |
+| deb 包 | `sudo dpkg -r win10-gtk-theme`（或 `sudo apt remove win10-gtk-theme`） |
+| RPM 包 | `sudo rpm -e win10-gtk-theme`（或 `sudo dnf remove win10-gtk-theme` / `sudo zypper remove win10-gtk-theme`） |
+| Arch 包 | `sudo pacman -R win10-gtk-theme` |
+
+若安装 `install.sh` 时使用了自定义参数（`-d`、`-n`、`-t`、`-c`、`-s`），卸载时请带上相同参数，以便准确删除对应目录。`install.sh -u` 同时会清理 `~/.config/gtk-4.0` 下的 libadwaita 链接；RPM 与 Arch 包在卸载时会自动清除已安装的主题文件。
 
 ## 效果展示
 

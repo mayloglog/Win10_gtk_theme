@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# 为 RPM 系（Fedora/RHEL/openSUSE 等）与 Arch 系生成可安装的 Win10 主题安装包。
-# 输出统一放在仓库根目录的 dist/ 中；缺少 sassc / zstd / rpmbuild 时自动按系统包管理器安装。
+# 为 RPM 系（Fedora / RHEL / openSUSE 等）生成 Win10 主题安装包，输出到 dist/。
+# 缺少 sassc / zstd / rpmbuild 时按系统包管理器自动安装。
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -9,17 +9,15 @@ PKG="win10-gtk-theme"
 VERSION="${VERSION:-1.0}"
 RELEASE="${RELEASE:-1}"
 OUT_DIR="${OUT_DIR:-$REPO_DIR/dist}"
-TYPE="all"
 AUTO_DEPS=1
 
 usage() {
 cat << EOF
 Usage: $0 [OPTIONS]
 
-生成 RPM 与 Arch 平台安装包，输出到 dist/，缺少构建依赖时自动拉取。
+生成 RPM 安装包，输出到 dist/，缺少构建依赖时自动拉取。
 
 OPTIONS:
-  -t, --type TYPE      all | rpm | arch (默认 all)
   -v, --version VER    包版本号 (默认 1.0)
   -r, --release REL    包发行号 (默认 1)
   -o, --out DIR        输出目录 (默认 <仓库>/dist)
@@ -29,19 +27,17 @@ OPTIONS:
 环境变量: VERSION, RELEASE, OUT_DIR
 
 示例:
-  ./scripts/build-packages.sh
-  ./scripts/build-packages.sh -t rpm -v 1.0
-  sudo ./scripts/build-packages.sh
+  ./scripts/build-rpm.sh
+  ./scripts/build-rpm.sh -v 1.0
+  sudo ./scripts/build-rpm.sh
 
 安装:
-  Arch: sudo pacman -U dist/${PKG}-${VERSION}-${RELEASE}-any.pkg.tar.zst
-  RPM : sudo rpm -i dist/${PKG}-${VERSION}-${RELEASE}.noarch.rpm
+  sudo rpm -i dist/${PKG}-${VERSION}-${RELEASE}.noarch.rpm
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    -t|--type)    TYPE="$2"; shift 2 ;;
     -v|--version) VERSION="$2"; shift 2 ;;
     -r|--release) RELEASE="$2"; shift 2 ;;
     -o|--out)     OUT_DIR="$2"; shift 2 ;;
@@ -50,10 +46,6 @@ while [[ $# -gt 0 ]]; do
     *) echo "错误: 未知参数 $1" >&2; usage; exit 1 ;;
   esac
 done
-
-[[ "$TYPE" == "all" || "$TYPE" == "rpm" || "$TYPE" == "arch" ]] || {
-  echo "错误: --type 只能是 all / rpm / arch" >&2; exit 1;
-}
 
 SUDO=()
 [[ "$EUID" -eq 0 ]] || SUDO=(sudo)
@@ -95,15 +87,14 @@ install_pkg() {
   esac
 }
 
-# 按当前系统的包管理器名称映射构建依赖
 pkg_for_tool() {
   local tool="$1" pm
   pm="$(detect_pm)"
   case "$tool:$pm" in
-    sassc:*)        echo sassc ;;
-    zstd:*)         echo zstd ;;
-    rpmbuild:pacman) echo rpm-tools ;;
-    rpmbuild:apt-get) echo rpm ;;
+    sassc:*)             echo sassc ;;
+    zstd:*)              echo zstd ;;
+    rpmbuild:pacman)     echo rpm-tools ;;
+    rpmbuild:apt-get)    echo rpm ;;
     rpmbuild:dnf|rpmbuild:yum|rpmbuild:zypper) echo rpm-build ;;
     *) echo "" ;;
   esac
@@ -129,18 +120,14 @@ echo "== 检查并准备构建依赖..."
 if ! command -v sassc >/dev/null 2>&1 && ! python3 -c "import sass" 2>/dev/null; then
   ensure_tool sassc
 fi
-if [[ "$TYPE" == "rpm" || "$TYPE" == "arch" || "$TYPE" == "all" ]]; then
-  ensure_tool zstd
-fi
-if [[ "$TYPE" == "rpm" || "$TYPE" == "all" ]]; then
-  ensure_tool rpmbuild
-fi
+ensure_tool zstd
+ensure_tool rpmbuild
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 STAGE="$WORK/pkg"
 THEMES="$STAGE/usr/share/themes"
-mkdir -p "$STAGE/DEBIAN" "$THEMES" "$OUT_DIR"
+mkdir -p "$THEMES" "$OUT_DIR"
 
 echo "== 安装 6 套基础主题到打包目录..."
 WIN10_SKIP_COLORS=1 XDG_DATA_HOME="$STAGE/usr/share" \
@@ -160,15 +147,14 @@ PY
 COUNT="$(find "$THEMES" -maxdepth 1 -mindepth 1 -type d | wc -l)"
 echo "== 共准备 $COUNT 套主题"
 
-build_rpm() {
-  local top="$WORK/rpmbuild"
-  local spec="$WORK/$PKG.spec"
-  local bundle="$WORK/themes.tar.zst"
-  mkdir -p "$top"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
-  # 76 套主题共 4 万余个文件；若逐个写入 RPM 文件索引头，仅头部就有 6 MB。
-  # 改为单个高压缩归档 + %post 解压，头部降到 ~7 KB，包体积缩小约 88%。
-  tar -C "$STAGE/usr/share" -cf - themes | zstd -f -q -19 -T1 -o "$bundle"
-  cat > "$spec" << EOF
+TOP="$WORK/rpmbuild"
+SPEC="$WORK/$PKG.spec"
+BUNDLE="$WORK/themes.tar.zst"
+mkdir -p "$TOP"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+# 76 套主题共 4 万余个文件；若逐个写入 RPM 文件索引头，仅头部就有 6 MB。
+# 改为单个高压缩归档 + %post 解压，头部降到 ~7 KB，包体积缩小约 88%。
+tar -C "$STAGE/usr/share" -cf - themes | zstd -f -q -19 -T1 -o "$BUNDLE"
+cat > "$SPEC" << EOF
 Name:           $PKG
 Version:        $VERSION
 Release:        $RELEASE
@@ -192,7 +178,7 @@ unpacked into /usr/share/themes on install.
 
 %install
 mkdir -p %{buildroot}/usr/share/$PKG
-cp -a "$bundle" %{buildroot}/usr/share/$PKG/themes.tar.zst
+cp -a "$BUNDLE" %{buildroot}/usr/share/$PKG/themes.tar.zst
 
 %post
 for d in /usr/share/themes/Win10*; do
@@ -213,41 +199,10 @@ fi
 
 %changelog
 EOF
-  local out="$OUT_DIR/${PKG}-${VERSION}-${RELEASE}.noarch.rpm"
-  rpmbuild -bb --define "_topdir $top" --define "_binary_payload w19.zstdio" \
-      --target noarch "$spec" >"$WORK/rpmbuild.log" 2>&1 || {
-    cat "$WORK/rpmbuild.log" >&2; return 1;
-  }
-  cp "$top/RPMS/noarch/${PKG}-${VERSION}-${RELEASE}.noarch.rpm" "$out"
-  echo "完成 RPM: $out ($(du -h "$out" | cut -f1))"
+rpmbuild -bb --define "_topdir $TOP" --define "_binary_payload w19.zstdio" \
+    --target noarch "$SPEC" >"$WORK/rpmbuild.log" 2>&1 || {
+  cat "$WORK/rpmbuild.log" >&2; exit 1;
 }
-
-build_arch() {
-  # 直接生成标准 .pkg.tar.zst（含 .PKGINFO / .BUILDINFO），无需 makepkg root 限制
-  cat > "$STAGE/.PKGINFO" << EOF
-pkgname = $PKG
-pkgbase = $PKG
-pkgver = $VERSION-$RELEASE
-pkgdesc = Win10-style GTK3/GTK4/Cinnamon theme with 35 Windows accent colors
-arch = any
-license = GPL-3.0-only
-url = https://github.com/mayloglog/Win10_gtk_theme
-packager = Win10-gtk-theme <may@localhost>
-EOF
-  cat > "$STAGE/.BUILDINFO" << EOF
-format = 2
-pkgname = $PKG
-pkgbase = $PKG
-pkgver = $VERSION-$RELEASE
-pkgarch = any
-builddate = $(date +%s)
-packager = Win10-gtk-theme <may@localhost>
-EOF
-  local out="$OUT_DIR/${PKG}-${VERSION}-${RELEASE}-any.pkg.tar.zst"
-  tar -C "$STAGE" -cf - .PKGINFO .BUILDINFO usr | zstd -f -q -19 -o "$out"
-  echo "完成 Arch: $out ($(du -h "$out" | cut -f1))"
-}
-
-[[ "$TYPE" == "rpm" || "$TYPE" == "all" ]] && build_rpm
-[[ "$TYPE" == "arch" || "$TYPE" == "all" ]] && build_arch
-echo "全部完成，输出目录: $OUT_DIR"
+OUT="$OUT_DIR/${PKG}-${VERSION}-${RELEASE}.noarch.rpm"
+cp "$TOP/RPMS/noarch/${PKG}-${VERSION}-${RELEASE}.noarch.rpm" "$OUT"
+echo "完成 RPM: $OUT ($(du -h "$OUT" | cut -f1))"
