@@ -38,17 +38,17 @@ Then install with the command for your distribution:
 
 ```sh
 # Debian / Ubuntu
-sudo dpkg -i win10-gtk-theme_1.0_all.deb
+sudo dpkg -i win10-gtk-theme_1.0.1_all.deb
 # RPM-based (Fedora / RHEL / openSUSE); dnf also resolves the zstd dependency
-sudo dnf install ./win10-gtk-theme-1.0-1.noarch.rpm
+sudo dnf install ./win10-gtk-theme-1.0.1-1.noarch.rpm
 # Arch-based
-sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
+sudo pacman -U win10-gtk-theme-1.0.1-1-any.pkg.tar.zst
 ```
 
 To generate the packages yourself from source, run from the repository root:
 
 ```sh
-./scripts/build-deb.sh 1.0   # build the deb package into dist/
+./scripts/build-deb.sh 1.0.1 # build the deb package into dist/
 ./scripts/build-rpm.sh       # build the RPM package into dist/ (auto-installs missing sassc / zstd / rpmbuild)
 ./scripts/build-arch.sh      # build the Arch package into dist/ (auto-installs missing sassc / zstd)
 ```
@@ -60,6 +60,19 @@ Open **System Settings → Themes**:
 - **Applications**: choose any `Win10-XX-Color` to change the titlebar and overall look by color.
 - **Desktop (Cinnamon theme)**: choose the same `Win10-XX-Color` so the Start Menu selection matches the titlebar accent.
 - **Window Borders (WM theme)**: set to any `Win10*` so every window titlebar follows the accent color.
+
+### libadwaita / GTK4 applications
+
+GTK4 apps built with libadwaita (such as `gnome-calculator` and `gnome-control-center`) overlay their own Adwaita stylesheet on top of the GTK theme, so a theme installed under `/usr/share/themes` alone may only partially apply. Link your active theme's GTK4 stylesheet into `~/.config/gtk-4.0` as a user stylesheet to override it:
+
+```sh
+./scripts/link-libadwaita.sh                    # use the active theme from gsettings
+./scripts/link-libadwaita.sh Win10-24-Blue-Grey # or specify a theme explicitly
+```
+
+Restart the GTK4 application after linking. If you installed with `./install.sh` rather than a package, `./install.sh -l` also creates these links (for the `Win10-Light` base variant).
+
+On GNOME, GTK4 themes follow `org.gnome.desktop.interface color-scheme` (`prefer-dark` for dark mode); on Cinnamon, the chosen light/dark theme variant determines the GTK4 appearance. Keep `org.cinnamon.desktop.interface gtk-theme` in sync with `org.gnome.desktop.interface gtk-theme` so GTK4 apps pick up the right variant.
 
 ## Uninstallation
 
@@ -73,7 +86,7 @@ Use the command matching how you installed:
 | RPM package | `sudo rpm -e win10-gtk-theme` (or `sudo dnf remove win10-gtk-theme` / `sudo zypper remove win10-gtk-theme`) |
 | Arch package | `sudo pacman -R win10-gtk-theme` |
 
-If you used custom `install.sh` options (`-d`, `-n`, `-t`, `-c`, `-s`), pass the same options together with `-u` so the matching directories are removed. `install.sh -u` also cleans up the libadwaita links under `~/.config/gtk-4.0`. RPM and Arch packages remove their installed theme files automatically on uninstall.
+If you used custom `install.sh` options (`-d`, `-n`, `-t`, `-c`, `-s`), pass the same options together with `-u` so the matching directories are removed. `install.sh -u` also cleans up the libadwaita links under `~/.config/gtk-4.0`; for package installs, remove just the links with `./scripts/link-libadwaita.sh -u`. RPM and Arch packages remove their installed theme files automatically on uninstall.
 
 ## Screenshots
 

@@ -232,6 +232,14 @@ install() {
     cp -r "$SRC_DIR/gtk/4.0/gtk-Dark$size.css"                                  "$THEME_DIR/gtk-4.0/gtk-dark.css"
   fi
 
+  # GTK 4.14+ / libadwaita 只加载 gtk.css 并通过 media query 切换明暗，
+  # 合并另一套配色以便深浅色主题都能正确应用。
+  if command -v python3 >/dev/null 2>&1; then
+    python3 "$REPO_DIR/scripts/merge_gtk4_dark.py" \
+      "$THEME_DIR/gtk-4.0/gtk.css" "$THEME_DIR/gtk-4.0/gtk-dark.css" \
+      --primary "$([[ "$color" == '-Dark' ]] && echo dark || echo light)" >/dev/null
+  fi
+
   mkdir -p                                                                      "$THEME_DIR/cinnamon"
   cp -r "$SRC_DIR/cinnamon/common-assets"                                       "$THEME_DIR/cinnamon/assets"
   cp -r "$SRC_DIR/cinnamon/assets${ELSE_DARK:-}/"*.svg                          "$THEME_DIR/cinnamon/assets"

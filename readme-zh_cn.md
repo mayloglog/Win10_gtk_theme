@@ -38,17 +38,17 @@ sudo rpm --import RPM-GPG-KEY-win10-gtk-theme
 
 ```sh
 # Debian / Ubuntu
-sudo dpkg -i win10-gtk-theme_1.0_all.deb
+sudo dpkg -i win10-gtk-theme_1.0.1_all.deb
 # RPM 系（Fedora / RHEL / openSUSE），dnf 会自动安装 zstd 依赖并校验签名
-sudo dnf install ./win10-gtk-theme-1.0-1.noarch.rpm
+sudo dnf install ./win10-gtk-theme-1.0.1-1.noarch.rpm
 # Arch 系
-sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
+sudo pacman -U win10-gtk-theme-1.0.1-1-any.pkg.tar.zst
 ```
 
 如需从源码自行生成安装包，在项目根目录执行：
 
 ```sh
-./scripts/build-deb.sh 1.0   # 生成 deb 包（输出到 dist/）
+./scripts/build-deb.sh 1.0.1 # 生成 deb 包（输出到 dist/）
 ./scripts/build-rpm.sh       # 生成 RPM 包（输出到 dist/，缺少 sassc / zstd / rpmbuild 时会自动安装）
 ./scripts/build-arch.sh      # 生成 Arch 包（输出到 dist/，缺少 sassc / zstd 时会自动安装）
 ```
@@ -60,6 +60,19 @@ sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
 - **应用程序**：点选任意 `Win10-XX-颜色` 即可按颜色切换标题栏与整体外观。
 - **桌面（Cinnamon 主题）**：选择同名的 `Win10-XX-颜色`，开始菜单选中色才会与标题栏一致。
 - **窗口边框（WM 主题）**：设为任意 `Win10*`，让所有窗口标题栏都跟随主题色。
+
+### libadwaita / GTK4 应用
+
+基于 libadwaita 的 GTK4 应用（如 `gnome-calculator`、`gnome-control-center`）会在 GTK 主题之上额外叠加自带的 Adwaita 样式，因此仅把主题装到 `/usr/share/themes` 时可能只部分生效。把当前主题的 GTK4 样式链接到 `~/.config/gtk-4.0` 作为用户样式即可覆盖：
+
+```sh
+./scripts/link-libadwaita.sh                    # 自动读取当前 gsettings 主题
+./scripts/link-libadwaita.sh Win10-24-Blue-Grey # 也可显式指定主题名
+```
+
+链接后请重启对应的 GTK4 应用。若是通过 `./install.sh` 安装的，`./install.sh -l` 也会创建这些链接（固定链接到 `Win10-Light` 基础变体）。
+
+在 GNOME 下，GTK4 主题跟随 `org.gnome.desktop.interface color-scheme` 切换明暗（暗色为 `prefer-dark`）；在 Cinnamon 下，则由所选主题的亮 / 暗变体决定 GTK4 外观。请保持 `org.cinnamon.desktop.interface gtk-theme` 与 `org.gnome.desktop.interface gtk-theme` 一致，以便 GTK4 应用选对主题。
 
 ## 卸载
 
@@ -73,7 +86,7 @@ sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
 | RPM 包 | `sudo rpm -e win10-gtk-theme`（或 `sudo dnf remove win10-gtk-theme` / `sudo zypper remove win10-gtk-theme`） |
 | Arch 包 | `sudo pacman -R win10-gtk-theme` |
 
-若安装 `install.sh` 时使用了自定义参数（`-d`、`-n`、`-t`、`-c`、`-s`），卸载时请带上相同参数，以便准确删除对应目录。`install.sh -u` 同时会清理 `~/.config/gtk-4.0` 下的 libadwaita 链接；RPM 与 Arch 包在卸载时会自动清除已安装的主题文件。
+若安装 `install.sh` 时使用了自定义参数（`-d`、`-n`、`-t`、`-c`、`-s`），卸载时请带上相同参数，以便准确删除对应目录。`install.sh -u` 同时会清理 `~/.config/gtk-4.0` 下的 libadwaita 链接；通过安装包安装的用户可执行 `./scripts/link-libadwaita.sh -u` 单独移除链接。RPM 与 Arch 包在卸载时会自动清除已安装的主题文件。
 
 ## 效果展示
 

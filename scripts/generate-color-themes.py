@@ -39,6 +39,7 @@ set_tweaks_color = atc.set_tweaks_color
 update_gtkrc = atc.update_gtkrc
 from win10_colors import WINDOWS_COLORS, color_label, detect_lang, theme_folder
 from recolor_thumbnail import recolor_theme_thumbnails
+from merge_gtk4_dark import merge as merge_gtk4
 SRC_DIR = os.path.join(REPO_DIR, "src")
 
 # (template folder, generated folder prefix, [(scss source, installed css target), ...])
@@ -205,6 +206,21 @@ def generate(base, only=None, light=True, dark=True, lang="en"):
         set_tweaks_color(hexval)
         cache = {}
         with tempfile.TemporaryDirectory() as tmp:
+            # GTK 4.14+ / libadwaita only loads gtk.css and switches light/dark
+            # via @media (prefers-color-scheme: ...); compile both variants for
+            # every accent color so both light and dark GTK4 apps are themed.
+            gtk4_light = gtk4_dark = None
+            for scss_rel in ("gtk/4.0/gtk-Light-compact.scss",
+                             "gtk/4.0/gtk-Dark-compact.scss"):
+                tmp_css = os.path.join(tmp, "%02d-%s.css"
+                                       % (idx, os.path.basename(scss_rel)))
+                compile_scss(os.path.join(SRC_DIR, scss_rel), tmp_css)
+                with open(tmp_css, "rb") as f:
+                    if "Light" in scss_rel:
+                        gtk4_light = f.read()
+                    else:
+                        gtk4_dark = f.read()
+
             for template, prefix, targets in COLOR_SETS:
                 is_dark = prefix.endswith("Dark-")
                 if (is_dark and not dark) or (not is_dark and not light):
@@ -224,7 +240,13 @@ def generate(base, only=None, light=True, dark=True, lang="en"):
                         compile_scss(os.path.join(SRC_DIR, scss_rel), tmp_css)
                         with open(tmp_css, "rb") as f:
                             cache[scss_rel] = f.read()
-                    write_file(os.path.join(target, css_rel), cache[scss_rel])
+                    data = cache[scss_rel]
+                    if css_rel == "gtk-4.0/gtk.css":
+                        if scss_rel == "gtk/4.0/gtk-Light-compact.scss":
+                            data = merge_gtk4(gtk4_light, gtk4_dark, "light") or data
+                        elif scss_rel == "gtk/4.0/gtk-Dark-compact.scss":
+                            data = merge_gtk4(gtk4_dark, gtk4_light, "dark") or data
+                    write_file(os.path.join(target, css_rel), data)
 
                 fg = "#212121" if _brightness(hexval) >= 156 else "#FFFFFF"
                 gtkrc = os.path.join(target, "gtk-2.0", "gtkrc")

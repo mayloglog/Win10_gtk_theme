@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PKG="win10-gtk-theme"
-VERSION="${VERSION:-1.0}"
+VERSION="${VERSION:-1.0.1}"
 RELEASE="${RELEASE:-1}"
 OUT_DIR="${OUT_DIR:-$REPO_DIR/dist}"
 AUTO_DEPS=1
@@ -18,7 +18,7 @@ Usage: $0 [OPTIONS]
 生成 Arch 安装包，输出到 dist/，缺少构建依赖时自动拉取。
 
 OPTIONS:
-  -v, --version VER    包版本号 (默认 1.0)
+  -v, --version VER    包版本号 (默认 1.0.1)
   -r, --release REL    包发行号 (默认 1)
   -o, --out DIR        输出目录 (默认 <仓库>/dist)
       --no-deps        不自动安装缺失的构建依赖
@@ -28,7 +28,7 @@ OPTIONS:
 
 示例:
   ./scripts/build-arch.sh
-  ./scripts/build-arch.sh -v 1.0
+  ./scripts/build-arch.sh -v 1.0.1
   sudo ./scripts/build-arch.sh
 
 安装:
@@ -88,7 +88,8 @@ install_pkg() {
 }
 
 ensure_tool() {
-  local tool="$1" pkg="$tool"
+  local tool="$1"
+  local pkg="$tool"
   command -v "$tool" >/dev/null 2>&1 && return 0
   [[ "$AUTO_DEPS" -eq 1 ]] || {
     echo "错误: 缺少 $tool，且已指定 --no-deps" >&2; return 1;

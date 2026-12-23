@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PKG="win10-gtk-theme"
-VERSION="${1:-1.0}"
+VERSION="${1:-1.0.1}"
 ARCH="all"
 OUT_DIR="${OUT:-$REPO_DIR/dist}"
 
@@ -17,15 +17,15 @@ Usage: $0 [VERSION]
 将 Win10 主题打包为 Debian/Ubuntu 可安装的 .deb 文件（安装到 /usr/share/themes）。
 
 参数:
-  VERSION        包版本号，默认 1.0
+  VERSION        包版本号，默认 1.0.1
 环境变量:
   OUT            输出目录，默认 <仓库>/dist
 
 依赖: dpkg-deb、python3 + libsass（或 sassc）
 示例:
-  ./scripts/build-deb.sh 1.0
-  OUT=~/Downloads ./scripts/build-deb.sh 1.0
-  sudo dpkg -i dist/win10-gtk-theme_1.0_all.deb
+  ./scripts/build-deb.sh 1.0.1
+  OUT=~/Downloads ./scripts/build-deb.sh 1.0.1
+  sudo dpkg -i dist/win10-gtk-theme_1.0.1_all.deb
 EOF
 }
 
