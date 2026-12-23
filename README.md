@@ -26,13 +26,21 @@ When run as a regular user, all 76 themes are installed into `~/.themes`.
 
 ### Option 3: Build install packages
 
-Prebuilt packages for all three platforms (deb / RPM / Arch) are available on the [Releases](https://github.com/mayloglog/Win10_gtk_theme/releases) page. Download the one for your distribution and install it — all of them place the themes under `/usr/share/themes`:
+Prebuilt packages for all three platforms (deb / RPM / Arch) are available on the [Releases](https://github.com/mayloglog/Win10_gtk_theme/releases) page. Download the one for your distribution and install it — all of them place the themes under `/usr/share/themes`.
+
+The RPM package is GPG-signed with [RPM-GPG-KEY-win10-gtk-theme](RPM-GPG-KEY-win10-gtk-theme) (fingerprint `F350 EB57 09FC 1FBF FA0F E352 6356 A641 C833 9976`). On distributions that enforce signature checking by default (such as Fedora), import the public key first:
+
+```sh
+sudo rpm --import RPM-GPG-KEY-win10-gtk-theme
+```
+
+Then install with the command for your distribution:
 
 ```sh
 # Debian / Ubuntu
 sudo dpkg -i win10-gtk-theme_1.0_all.deb
-# RPM-based (Fedora / RHEL / openSUSE)
-sudo rpm -i win10-gtk-theme-1.0-1.noarch.rpm
+# RPM-based (Fedora / RHEL / openSUSE); dnf also resolves the zstd dependency
+sudo dnf install ./win10-gtk-theme-1.0-1.noarch.rpm
 # Arch-based
 sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
 ```

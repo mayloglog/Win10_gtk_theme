@@ -26,13 +26,21 @@ sudo ./install.sh
 
 ### 方式三：生成安装包
 
-deb / RPM / Arch 三种平台的预编译安装包已上传至 [Releases](https://github.com/mayloglog/Win10_gtk_theme/releases)，可直接下载对应平台的包安装，主题都会安装到 `/usr/share/themes`：
+deb / RPM / Arch 三种平台的预编译安装包已上传至 [Releases](https://github.com/mayloglog/Win10_gtk_theme/releases)，可直接下载对应平台的包安装，主题都会安装到 `/usr/share/themes`。
+
+RPM 包已使用 GPG 签名，公钥为 [RPM-GPG-KEY-win10-gtk-theme](RPM-GPG-KEY-win10-gtk-theme)（指纹 `F350 EB57 09FC 1FBF FA0F E352 6356 A641 C833 9976`）。Fedora 等默认校验签名的发行版请先导入公钥：
+
+```sh
+sudo rpm --import RPM-GPG-KEY-win10-gtk-theme
+```
+
+再按发行版安装：
 
 ```sh
 # Debian / Ubuntu
 sudo dpkg -i win10-gtk-theme_1.0_all.deb
-# RPM 系（Fedora / RHEL / openSUSE）
-sudo rpm -i win10-gtk-theme-1.0-1.noarch.rpm
+# RPM 系（Fedora / RHEL / openSUSE），dnf 会自动安装 zstd 依赖并校验签名
+sudo dnf install ./win10-gtk-theme-1.0-1.noarch.rpm
 # Arch 系
 sudo pacman -U win10-gtk-theme-1.0-1-any.pkg.tar.zst
 ```
