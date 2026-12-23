@@ -146,15 +146,23 @@ def sync_gsettings(mapping):
 
 
 def link_missing(src, dst):
-    """Hardlink files/dirs from src into dst without touching existing files."""
+    """Hardlink files/dirs from src into dst without touching existing files.
+
+    Symlinks are recreated as symlinks instead of being hardlinked with
+    follow_symlinks=True: turning a symlink into a regular file makes dpkg-deb
+    emit hardlinks whose target is a symlink, which dpkg cannot unpack.
+    """
     os.makedirs(dst, exist_ok=True)
     for entry in os.scandir(src):
         s, d = entry.path, os.path.join(dst, entry.name)
         if entry.is_dir(follow_symlinks=False):
             link_missing(s, d)
-        elif not os.path.exists(d):
+        elif entry.is_symlink():
+            if not os.path.lexists(d):
+                os.symlink(entry.readlink(), d)
+        elif not os.path.lexists(d):
             try:
-                os.link(s, d)
+                os.link(s, d, follow_symlinks=False)
             except OSError:
                 shutil.copy2(s, d)
 
@@ -208,7 +216,7 @@ def generate(base, only=None, light=True, dark=True, lang="en"):
                 if os.path.isdir(target):
                     link_missing(tpl, target)
                 else:
-                    shutil.copytree(tpl, target, copy_function=os.link)
+                    shutil.copytree(tpl, target, copy_function=os.link, symlinks=True)
 
                 for scss_rel, css_rel in targets:
                     if scss_rel not in cache:

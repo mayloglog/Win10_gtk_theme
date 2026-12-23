@@ -81,5 +81,33 @@ mkdir -p "$OUT_DIR"
 DEB="$OUT_DIR/${PKG}_${VERSION}_${ARCH}.deb"
 echo "== 打包 $COUNT 套主题 -> $DEB"
 dpkg-deb --build --root-owner-group -Z xz -z 9 "$STAGE" "$DEB" >/dev/null
+
+# dpkg 无法解包"目标为符号链接"的硬链接，打包后校验以避免安装失败
+python3 - "$DEB" <<'PY'
+import gzip, io, lzma, sys, tarfile
+data = open(sys.argv[1], "rb").read()
+pos, payload, name = 8, None, ""
+while pos < len(data):
+    hdr = data[pos:pos + 60]
+    name = hdr[:16].decode().strip()
+    size = int(hdr[48:58].decode().strip())
+    if name.startswith("data.tar"):
+        payload = data[pos + 60:pos + 60 + size]
+    pos += 60 + size + (size % 2)
+assert payload is not None, "missing data.tar member"
+if name.endswith(".xz"):
+    payload = lzma.decompress(payload)
+elif name.endswith(".gz"):
+    payload = gzip.decompress(payload)
+members = tarfile.open(fileobj=io.BytesIO(payload)).getmembers()
+by_name = {m.name: m for m in members}
+bad = [m.name for m in members
+       if m.islnk() and (m.linkname not in by_name or not by_name[m.linkname].isreg())]
+if bad:
+    sys.exit("错误: deb 中有 %d 处指向非普通文件的硬链接 (首例: %s)" % (len(bad), bad[0]))
+print("校验通过: %d 个条目, %d 个符号链接, 0 处非法硬链接"
+      % (len(members), sum(1 for m in members if m.issym())))
+PY
+
 echo "完成: $DEB ($(du -h "$DEB" | cut -f1))"
 echo "安装: sudo dpkg -i $DEB"
