@@ -1,3 +1,4 @@
 *.deb
+dist/
 __pycache__/
 *.pyc

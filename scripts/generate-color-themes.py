@@ -159,7 +159,7 @@ def link_missing(src, dst):
             link_missing(s, d)
         elif entry.is_symlink():
             if not os.path.lexists(d):
-                os.symlink(entry.readlink(), d)
+                os.symlink(os.readlink(s), d)
         elif not os.path.lexists(d):
             try:
                 os.link(s, d, follow_symlinks=False)
